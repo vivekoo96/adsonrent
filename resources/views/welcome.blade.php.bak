@@ -1,0 +1,311 @@
+<x-layouts.app>
+    @push('styles')
+    <style>
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="2" fill="white" opacity="0.1"/></svg>');
+            animation: float 20s linear infinite;
+        }
+        
+        @keyframes float {
+            from { transform: translateY(0); }
+            to { transform: translateY(-100px); }
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: var(--spacing-md);
+            font-weight: 700;
+        }
+        
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: var(--spacing-xl);
+            opacity: 0.9;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: var(--spacing-md);
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn-hero {
+            padding: var(--spacing-md) var(--spacing-xl);
+            font-size: 1.1rem;
+            border-radius: var(--radius-lg);
+        }
+        
+        .btn-white {
+            background: white;
+            color: var(--color-primary);
+        }
+        
+        .btn-white:hover {
+            background: var(--color-light-gray);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 4rem 0;
+            background: white;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--spacing-xl);
+            margin-top: var(--spacing-xl);
+        }
+        
+        .feature-card {
+            padding: var(--spacing-xl);
+            border-radius: var(--radius-lg);
+            background: var(--color-light-gray);
+            transition: all var(--transition-base);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: white;
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .feature-card h3 {
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .feature-card p {
+            color: var(--color-gray);
+        }
+        
+        /* Categories Section */
+        .categories {
+            padding: 4rem 0;
+        }
+        
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-xl);
+        }
+        
+        .category-card {
+            padding: var(--spacing-lg);
+            border-radius: var(--radius-lg);
+            background: white;
+            text-align: center;
+            transition: all var(--transition-base);
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .category-card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-3px);
+        }
+        
+        .category-card h4 {
+            margin-top: var(--spacing-sm);
+            color: var(--color-dark);
+        }
+        
+        /* Stats Section */
+        .stats {
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            color: white;
+            padding: 3rem 0;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--spacing-xl);
+            text-align: center;
+        }
+        
+        .stat-item h3 {
+            font-size: 2.5rem;
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .stat-item p {
+            opacity: 0.9;
+        }
+        
+        /* CTA Section */
+        .cta {
+            padding: 4rem 0;
+            background: white;
+            text-align: center;
+        }
+        
+        .cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .cta p {
+            font-size: 1.2rem;
+            color: var(--color-gray);
+            margin-bottom: var(--spacing-xl);
+        }
+    </style>
+    @endpush
+    
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="container">
+                <h1>Connect. Grow. Succeed.</h1>
+                <p>The ultimate B2B & B2C marketplace connecting businesses and customers worldwide</p>
+                <div class="hero-buttons">
+                    <a href="/register" class="btn btn-white btn-hero">Get Started Free</a>
+                    <a href="/listings" class="btn btn-gradient btn-hero">Browse Listings</a>
+                </div>
+            </div>
+        </div>
+    </section>
+        <!-- Promoted Ads Section -->
+        @if(isset($promotedAds) && $promotedAds->count() > 0)
+        <div class="container" style="margin-bottom: 4rem;">
+            <div class="section-header">
+                <h2>Spotlight</h2>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+                @foreach($promotedAds as $ad)
+                <a href="{{ $ad->target_url }}" target="_blank" style="display: block; text-decoration: none; transition: transform 0.3s;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='none'">
+                    <div style="background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05); height: 100%;">
+                        @if($ad->image)
+                            <img src="{{ asset('storage/' . $ad->image) }}" style="width: 100%; height: 200px; object-fit: cover;" alt="{{ $ad->title }}">
+                        @else
+                            <div style="height: 200px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 1.5rem; font-weight: 700;">
+                                {{ $ad->title }}
+                            </div>
+                        @endif
+                        <div style="padding: 1rem;">
+                            <div style="font-size: 0.75rem; text-transform: uppercase; color: #9ca3af; letter-spacing: 0.05em; margin-bottom: 0.5rem;">Promoted</div>
+                            <h3 style="font-size: 1.125rem; font-weight: 600; color: var(--color-dark); margin: 0;">{{ $ad->title }}</h3>
+                        </div>
+                    </div>
+                </a>
+                @endforeach
+            </div>
+        </div>
+        @endif
+    
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2 class="text-center">Why Choose {{ settings('site_name', 'Wisdom Lead') }}?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-rocket"></i></div>
+                    <h3>Easy to Start</h3>
+                    <p>Create your business profile and start listing in minutes. No technical skills required.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-globe"></i></div>
+                    <h3>Global Reach</h3>
+                    <p>Connect with customers and businesses from around the world. Expand your market.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-gem"></i></div>
+                    <h3>Premium Features</h3>
+                    <p>Get featured listings, analytics, and priority support with our paid plans.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-lock"></i></div>
+                    <h3>Secure & Trusted</h3>
+                    <p>All listings are verified. Your data is protected with enterprise-grade security.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Categories Section -->
+    <section class="categories">
+        <div class="container">
+            <h2 class="text-center">Popular Categories</h2>
+            <div class="categories-grid">
+                @foreach($categories as $category)
+                <a href="{{ route('category.show', $category->slug) }}" class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-{{ $category->icon }}"></i>
+                    </div>
+                    <span>{{ $category->name }}</span>
+                </a>
+                @endforeach
+            </div>
+        </div>
+    </section>
+    
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3>{{ \App\Models\BusinessProfile::count() }}+</h3>
+                    <p>Business Profiles</p>
+                </div>
+                <div class="stat-item">
+                    <h3>{{ \App\Models\Listing::count() }}+</h3>
+                    <p>Active Listings</p>
+                </div>
+                <div class="stat-item">
+                    <h3>{{ \App\Models\Category::count() }}+</h3>
+                    <p>Categories</p>
+                </div>
+                <div class="stat-item">
+                    <h3>{{ \App\Models\User::count() }}+</h3>
+                    <p>Happy Users</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <h2>Ready to Grow Your Business?</h2>
+            <p>Join thousands of businesses already using {{ settings('site_name', 'Wisdom Lead') }}</p>
+            <a href="/register" class="btn btn-gradient btn-hero">Start Free Today</a>
+        </div>
+    </section>
+</x-layouts.app>

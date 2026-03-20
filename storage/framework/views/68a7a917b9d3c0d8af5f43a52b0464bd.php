@@ -1,0 +1,1 @@
+<?php /**PATH C:\Users\vvive\Herd\wisdom-lead\resources\views/auth/login.blade.php ENDPATH**/ ?>

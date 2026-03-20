@@ -1,0 +1,1 @@
+<button {{ $attributes->merge(['type' => 'button', 'style' => 'display:inline-flex;align-items:center;gap:.375rem;padding:.5rem 1rem;border-radius:8px;background:white;color:#374151;border:1.5px solid #e5e7eb;font-size:.875rem;font-weight:600;cursor:pointer;font-family:inherit;transition:all .2s;']) }}>{{ $slot }}</button>

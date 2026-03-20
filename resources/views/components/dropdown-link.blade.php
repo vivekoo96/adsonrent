@@ -1,0 +1,1 @@
+<a {{ $attributes->merge(['style' => 'display:block;padding:.5rem 1rem;font-size:.875rem;color:#374151;text-decoration:none;transition:background .15s;']) }} onmouseover="this.style.background='#f3f4f6'" onmouseout="this.style.background='transparent'">{{ $slot }}</a>

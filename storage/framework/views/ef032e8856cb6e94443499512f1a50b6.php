@@ -1,0 +1,1 @@
+<?php /**PATH C:\Users\vvive\Herd\wisdom-lead\resources\views/welcome.blade.php ENDPATH**/ ?>
