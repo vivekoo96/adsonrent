@@ -235,7 +235,7 @@
                     <a href="{{ route('category.show', $cat->slug) }}" class="cat-card">
                         <div class="cat-icon-wrap">
                             @if($cat->icon)
-                                <i class="{{ $cat->icon }}"></i>
+                                <i class="{{ str_starts_with($cat->icon, 'fa') ? $cat->icon : 'fas fa-'.$cat->icon }}"></i>
                             @else
                                 <i class="fas fa-briefcase"></i>
                             @endif

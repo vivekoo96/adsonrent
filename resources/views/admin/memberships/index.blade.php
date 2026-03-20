@@ -3,132 +3,119 @@
 @section('title', 'Membership Plans')
 
 @section('content')
-<div class="container-fluid px-4">
 
-    <div class="d-flex align-items-center justify-content-between mb-4">
-        <div>
-            <h1 class="h3 mb-0 text-gray-800">Membership Plans</h1>
-            <p class="text-muted small mb-0">Manage subscription plans for Adsonrent</p>
-        </div>
-        <a href="{{ route('admin.memberships.create') }}" class="btn btn-primary">
-            <i class="fas fa-plus me-1"></i> Create Plan
-        </a>
+<div class="content-header">
+    <div>
+        <div class="content-title">Membership Plans</div>
+        <div class="content-subtitle">Manage subscription plans for Adsonrent</div>
     </div>
-
-    @if(session('success'))
-        <div class="alert alert-success alert-dismissible fade show" role="alert">
-            {{ session('success') }}
-            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-        </div>
-    @endif
-
-    @if(session('error'))
-        <div class="alert alert-danger alert-dismissible fade show" role="alert">
-            {{ session('error') }}
-            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-        </div>
-    @endif
-
-    <div class="card shadow-sm">
-        <div class="card-body p-0">
-            <div class="table-responsive">
-                <table class="table table-hover align-middle mb-0">
-                    <thead class="table-light">
-                        <tr>
-                            <th class="ps-3">#</th>
-                            <th>Plan Name</th>
-                            <th>Price (&#8377;)</th>
-                            <th>Duration</th>
-                            <th>Max Listings</th>
-                            <th>Features</th>
-                            <th>Status</th>
-                            <th>Sort Order</th>
-                            <th class="text-end pe-3">Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @forelse($plans as $plan)
-                            <tr>
-                                <td class="ps-3 text-muted small">{{ $plan->id }}</td>
-                                <td>
-                                    <div class="fw-semibold">{{ $plan->name }}</div>
-                                    <div class="text-muted small font-monospace">{{ $plan->slug }}</div>
-                                </td>
-                                <td class="fw-semibold">&#8377;{{ number_format($plan->price, 2) }}</td>
-                                <td>
-                                    @if($plan->is_lifetime)
-                                        <span class="badge bg-info text-dark">Lifetime</span>
-                                    @elseif($plan->duration_days)
-                                        {{ $plan->duration_days }} days
-                                    @else
-                                        <span class="text-muted">—</span>
-                                    @endif
-                                </td>
-                                <td>
-                                    @if($plan->max_listings)
-                                        {{ number_format($plan->max_listings) }}
-                                    @else
-                                        <span class="text-muted">Unlimited</span>
-                                    @endif
-                                </td>
-                                <td style="max-width:200px;">
-                                    @if($plan->features && count($plan->features))
-                                        <ul class="list-unstyled mb-0 small">
-                                            @foreach(array_slice($plan->features, 0, 3) as $feature)
-                                                <li><i class="fas fa-check text-success me-1"></i>{{ $feature }}</li>
-                                            @endforeach
-                                            @if(count($plan->features) > 3)
-                                                <li class="text-muted">+{{ count($plan->features) - 3 }} more&hellip;</li>
-                                            @endif
-                                        </ul>
-                                    @else
-                                        <span class="text-muted small">None</span>
-                                    @endif
-                                </td>
-                                <td>
-                                    @if($plan->is_active)
-                                        <span class="badge bg-success">Active</span>
-                                    @else
-                                        <span class="badge bg-secondary">Inactive</span>
-                                    @endif
-                                </td>
-                                <td>{{ $plan->sort_order ?? 0 }}</td>
-                                <td class="text-end pe-3">
-                                    <a href="{{ route('admin.memberships.edit', $plan) }}"
-                                       class="btn btn-sm btn-outline-primary me-1">
-                                        <i class="fas fa-edit"></i> Edit
-                                    </a>
-                                    <form action="{{ route('admin.memberships.destroy', $plan) }}"
-                                          method="POST" class="d-inline"
-                                          onsubmit="return confirm('Delete this plan? This cannot be undone.')">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="btn btn-sm btn-outline-danger">
-                                            <i class="fas fa-trash"></i> Delete
-                                        </button>
-                                    </form>
-                                </td>
-                            </tr>
-                        @empty
-                            <tr>
-                                <td colspan="9" class="text-center py-5 text-muted">
-                                    <i class="fas fa-layer-group fa-2x mb-2 d-block"></i>
-                                    No membership plans yet.
-                                    <a href="{{ route('admin.memberships.create') }}">Create the first plan.</a>
-                                </td>
-                            </tr>
-                        @endforelse
-                    </tbody>
-                </table>
-            </div>
-        </div>
-
-        @if($plans->hasPages())
-            <div class="card-footer bg-white d-flex justify-content-end">
-                {{ $plans->links() }}
-            </div>
-        @endif
-    </div>
-
+    <a href="{{ route('admin.memberships.create') }}" class="btn btn-primary">
+        <i class="fas fa-plus"></i> Create Plan
+    </a>
 </div>
+
+<div class="card">
+    <div class="card-body" style="padding:0;">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Plan Name</th>
+                    <th>Price (&#8377;)</th>
+                    <th>Duration</th>
+                    <th>Max Listings</th>
+                    <th>Features</th>
+                    <th>Status</th>
+                    <th>Sort Order</th>
+                    <th style="text-align:right;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @forelse($plans as $plan)
+                    <tr>
+                        <td style="color:#94a3b8;font-size:.8125rem;">{{ $plan->id }}</td>
+                        <td>
+                            <div style="font-weight:600;">{{ $plan->name }}</div>
+                            <div style="font-size:.8125rem;color:#64748b;font-family:monospace;">{{ $plan->slug }}</div>
+                        </td>
+                        <td style="font-weight:600;">&#8377;{{ number_format($plan->price, 2) }}</td>
+                        <td>
+                            @if($plan->is_lifetime)
+                                <span class="badge badge-info">Lifetime</span>
+                            @elseif($plan->duration_days)
+                                {{ $plan->duration_days }} days
+                            @else
+                                <span style="color:#94a3b8;">—</span>
+                            @endif
+                        </td>
+                        <td>
+                            @if($plan->max_listings)
+                                {{ number_format($plan->max_listings) }}
+                            @else
+                                <span style="color:#94a3b8;">Unlimited</span>
+                            @endif
+                        </td>
+                        <td style="max-width:200px;">
+                            @if($plan->features && count($plan->features))
+                                <ul style="list-style:none;margin:0;padding:0;font-size:.8125rem;">
+                                    @foreach(array_slice($plan->features, 0, 3) as $feature)
+                                        <li style="display:flex;align-items:center;gap:.375rem;">
+                                            <i class="fas fa-check" style="color:#16a34a;font-size:.75rem;"></i>
+                                            {{ $feature }}
+                                        </li>
+                                    @endforeach
+                                    @if(count($plan->features) > 3)
+                                        <li style="color:#94a3b8;">+{{ count($plan->features) - 3 }} more&hellip;</li>
+                                    @endif
+                                </ul>
+                            @else
+                                <span style="font-size:.8125rem;color:#94a3b8;">None</span>
+                            @endif
+                        </td>
+                        <td>
+                            @if($plan->is_active)
+                                <span class="badge badge-success">Active</span>
+                            @else
+                                <span class="badge badge-gray">Inactive</span>
+                            @endif
+                        </td>
+                        <td>{{ $plan->sort_order ?? 0 }}</td>
+                        <td style="text-align:right;">
+                            <div style="display:inline-flex;gap:.5rem;align-items:center;">
+                                <a href="{{ route('admin.memberships.edit', $plan) }}" class="btn btn-warning btn-sm">
+                                    <i class="fas fa-edit"></i> Edit
+                                </a>
+                                <form action="{{ route('admin.memberships.destroy', $plan) }}"
+                                      method="POST"
+                                      style="display:inline;"
+                                      onsubmit="return confirm('Delete this plan? This cannot be undone.')">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn btn-danger btn-sm">
+                                        <i class="fas fa-trash"></i> Delete
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="9" style="text-align:center;padding:3rem 1rem;color:#94a3b8;">
+                            <i class="fas fa-layer-group" style="font-size:2rem;display:block;margin-bottom:.75rem;"></i>
+                            No membership plans yet.
+                            <a href="{{ route('admin.memberships.create') }}" style="color:#3b82f6;">Create the first plan.</a>
+                        </td>
+                    </tr>
+                @endforelse
+            </tbody>
+        </table>
+    </div>
+
+    @if($plans->hasPages())
+        <div style="padding:1rem 1.5rem;border-top:1px solid #e2e8f0;display:flex;justify-content:flex-end;">
+            {{ $plans->links() }}
+        </div>
+    @endif
+</div>
+
 @endsection

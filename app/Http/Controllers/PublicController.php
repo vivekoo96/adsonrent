@@ -212,10 +212,20 @@ class PublicController extends Controller
             })
             ->latest()
             ->paginate(12);
-        
+
+        $businesses = \App\Models\BusinessProfile::where('status', 'approved')
+            ->whereHas('categories', function($q) use ($category) {
+                $q->where('categories.id', $category->id);
+            })
+            ->where('country', $country)
+            ->latest()
+            ->take(10)
+            ->get();
+
         return view('public.category', [
             'category' => $category,
             'listings' => $listings,
+            'businesses' => $businesses,
             'country' => $country,
             'categories' => Category::whereNull('parent_id')->where('is_active', true)->get(),
         ]);
@@ -237,10 +247,21 @@ class PublicController extends Controller
             })
             ->latest()
             ->paginate(12);
-        
+
+        $businesses = \App\Models\BusinessProfile::where('status', 'approved')
+            ->whereHas('categories', function($q) use ($category) {
+                $q->where('categories.id', $category->id);
+            })
+            ->where('country', $country)
+            ->where('city', $city)
+            ->latest()
+            ->take(10)
+            ->get();
+
         return view('public.category', [
             'category' => $category,
             'listings' => $listings,
+            'businesses' => $businesses,
             'country' => $country,
             'city' => $city,
             'categories' => Category::whereNull('parent_id')->where('is_active', true)->get(),

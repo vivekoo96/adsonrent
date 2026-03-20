@@ -33,14 +33,17 @@ class Listing extends Model
         'approved_by',
     ];
 
-    protected $casts = [
-        'images' => 'array',
-        'tags' => 'array',
-        'contact_methods' => 'array',
-        'is_featured' => 'boolean',
-        'expires_at' => 'datetime',
-        'approved_at' => 'datetime',
-    ];
+    protected function casts(): array
+    {
+        return [
+            'images'          => 'array',
+            'tags'            => 'array',
+            'contact_methods' => 'array',
+            'is_featured'     => 'boolean',
+            'expires_at'      => 'datetime',
+            'approved_at'     => 'datetime',
+        ];
+    }
 
     // Relationships
     public function user()

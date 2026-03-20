@@ -3,158 +3,160 @@
 @section('title', 'Create Category')
 
 @section('content')
-<div class="container-fluid px-4">
-
-    <div class="d-flex align-items-center justify-content-between mb-4">
-        <div>
-            <h1 class="h3 mb-0 text-gray-800">Create Category</h1>
-            <p class="text-muted small mb-0">Add a new listing category</p>
-        </div>
-        <a href="{{ route('admin.categories.index') }}" class="btn btn-outline-secondary">
-            <i class="fas fa-arrow-left me-1"></i> Back to Categories
-        </a>
+<div class="content-header">
+    <div>
+        <div class="content-title">Create Category</div>
+        <div class="content-subtitle">Add a new listing category</div>
     </div>
+    <a href="{{ route('admin.categories.index') }}" class="btn btn-secondary">
+        <i class="fas fa-arrow-left"></i> Back to Categories
+    </a>
+</div>
 
-    @if($errors->any())
-        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+@if($errors->any())
+    <div class="alert alert-error">
+        <i class="fas fa-exclamation-circle"></i>
+        <div>
             <strong>Please fix the following errors:</strong>
-            <ul class="mb-0 mt-1">
+            <ul style="margin:.375rem 0 0 1rem;padding:0;">
                 @foreach($errors->all() as $error)
                     <li>{{ $error }}</li>
                 @endforeach
             </ul>
-            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-        </div>
-    @endif
-
-    <div class="card shadow-sm">
-        <div class="card-body">
-            <form action="{{ route('admin.categories.store') }}" method="POST">
-                @csrf
-
-                <div class="row g-3">
-
-                    {{-- Name --}}
-                    <div class="col-md-6">
-                        <label for="name" class="form-label fw-semibold">
-                            Category Name <span class="text-danger">*</span>
-                        </label>
-                        <input type="text" name="name" id="name"
-                               class="form-control @error('name') is-invalid @enderror"
-                               value="{{ old('name') }}"
-                               placeholder="e.g. Electronics"
-                               required>
-                        @error('name')
-                            <div class="invalid-feedback">{{ $message }}</div>
-                        @enderror
-                    </div>
-
-                    {{-- Slug (auto-generated, read-only hint) --}}
-                    <div class="col-md-6">
-                        <label for="slug_preview" class="form-label fw-semibold">Slug</label>
-                        <input type="text" id="slug_preview"
-                               class="form-control bg-light font-monospace"
-                               placeholder="auto-generated from name"
-                               readonly>
-                        <div class="form-text">Generated automatically from the category name.</div>
-                    </div>
-
-                    {{-- Description --}}
-                    <div class="col-12">
-                        <label for="description" class="form-label fw-semibold">Description</label>
-                        <textarea name="description" id="description" rows="3"
-                                  class="form-control @error('description') is-invalid @enderror"
-                                  placeholder="Brief description of this category…">{{ old('description') }}</textarea>
-                        @error('description')
-                            <div class="invalid-feedback">{{ $message }}</div>
-                        @enderror
-                    </div>
-
-                    {{-- Icon --}}
-                    <div class="col-md-4">
-                        <label for="icon" class="form-label fw-semibold">
-                            Icon
-                            <span class="text-muted fw-normal small">(Font Awesome class)</span>
-                        </label>
-                        <div class="input-group">
-                            <span class="input-group-text" id="icon-preview">
-                                <i class="fas fa-tag" id="icon-preview-i"></i>
-                            </span>
-                            <input type="text" name="icon" id="icon"
-                                   class="form-control font-monospace @error('icon') is-invalid @enderror"
-                                   value="{{ old('icon') }}"
-                                   placeholder="e.g. laptop">
-                            @error('icon')
-                                <div class="invalid-feedback">{{ $message }}</div>
-                            @enderror
-                        </div>
-                        <div class="form-text">
-                            Enter the icon name without the <code>fa-</code> prefix.
-                            Browse at <a href="https://fontawesome.com/icons" target="_blank">fontawesome.com/icons</a>.
-                        </div>
-                    </div>
-
-                    {{-- Parent Category --}}
-                    <div class="col-md-4">
-                        <label for="parent_id" class="form-label fw-semibold">Parent Category</label>
-                        <select name="parent_id" id="parent_id"
-                                class="form-select @error('parent_id') is-invalid @enderror">
-                            <option value="">— Top-level category —</option>
-                            @foreach($categories as $parent)
-                                <option value="{{ $parent->id }}"
-                                    {{ old('parent_id') == $parent->id ? 'selected' : '' }}>
-                                    {{ $parent->name }}
-                                </option>
-                            @endforeach
-                        </select>
-                        @error('parent_id')
-                            <div class="invalid-feedback">{{ $message }}</div>
-                        @enderror
-                    </div>
-
-                    {{-- Sort Order --}}
-                    <div class="col-md-4">
-                        <label for="sort_order" class="form-label fw-semibold">Sort Order</label>
-                        <input type="number" name="sort_order" id="sort_order"
-                               class="form-control @error('sort_order') is-invalid @enderror"
-                               value="{{ old('sort_order', 0) }}"
-                               placeholder="0">
-                        @error('sort_order')
-                            <div class="invalid-feedback">{{ $message }}</div>
-                        @enderror
-                        <div class="form-text">Lower numbers appear first.</div>
-                    </div>
-
-                    {{-- Is Active --}}
-                    <div class="col-12">
-                        <div class="form-check form-switch">
-                            <input class="form-check-input" type="checkbox"
-                                   name="is_active" id="is_active" value="1"
-                                   {{ old('is_active', true) ? 'checked' : '' }}>
-                            <label class="form-check-label fw-semibold" for="is_active">
-                                Active
-                                <span class="text-muted fw-normal small ms-1">(visible on the site)</span>
-                            </label>
-                        </div>
-                    </div>
-
-                </div>{{-- end .row --}}
-
-                <hr class="my-4">
-
-                <div class="d-flex gap-2">
-                    <button type="submit" class="btn btn-primary px-4">
-                        <i class="fas fa-save me-1"></i> Create Category
-                    </button>
-                    <a href="{{ route('admin.categories.index') }}" class="btn btn-outline-secondary px-4">
-                        Cancel
-                    </a>
-                </div>
-
-            </form>
         </div>
     </div>
+@endif
 
+<div class="card">
+    <div class="card-body">
+        <form action="{{ route('admin.categories.store') }}" method="POST">
+            @csrf
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;">
+
+                {{-- Name --}}
+                <div class="form-group">
+                    <label for="name" class="form-label">
+                        Category Name <span style="color:#ef4444;">*</span>
+                    </label>
+                    <input type="text" name="name" id="name"
+                           class="form-control"
+                           value="{{ old('name') }}"
+                           placeholder="e.g. Electronics"
+                           required>
+                    @error('name')
+                        <div style="color:#ef4444;font-size:.8125rem;margin-top:.25rem;">{{ $message }}</div>
+                    @enderror
+                </div>
+
+                {{-- Slug (read-only, auto-filled by JS) --}}
+                <div class="form-group">
+                    <label for="slug_preview" class="form-label">Slug</label>
+                    <input type="text" id="slug_preview"
+                           class="form-control"
+                           style="background:#f8fafc;font-family:monospace;"
+                           placeholder="auto-generated from name"
+                           readonly>
+                    <div class="form-hint">Generated automatically from the category name.</div>
+                </div>
+
+            </div>
+
+            {{-- Description --}}
+            <div class="form-group">
+                <label for="description" class="form-label">Description</label>
+                <textarea name="description" id="description" rows="3"
+                          class="form-control"
+                          placeholder="Brief description of this category…">{{ old('description') }}</textarea>
+                @error('description')
+                    <div style="color:#ef4444;font-size:.8125rem;margin-top:.25rem;">{{ $message }}</div>
+                @enderror
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.25rem;">
+
+                {{-- Icon --}}
+                <div class="form-group">
+                    <label for="icon" class="form-label">
+                        Icon <span style="font-weight:400;color:#94a3b8;font-size:.8125rem;">(Font Awesome name)</span>
+                    </label>
+                    <div style="display:flex;align-items:stretch;gap:0;">
+                        <span style="display:flex;align-items:center;justify-content:center;padding:0 .875rem;background:#f8fafc;border:1.5px solid #e2e8f0;border-right:none;border-radius:8px 0 0 8px;color:#475569;">
+                            <i class="fas fa-tag" id="icon-preview-i"></i>
+                        </span>
+                        <input type="text" name="icon" id="icon"
+                               class="form-control"
+                               style="border-radius:0 8px 8px 0;font-family:monospace;"
+                               value="{{ old('icon') }}"
+                               placeholder="e.g. laptop">
+                    </div>
+                    @error('icon')
+                        <div style="color:#ef4444;font-size:.8125rem;margin-top:.25rem;">{{ $message }}</div>
+                    @enderror
+                    <div class="form-hint">
+                        Enter the icon name without the <code>fa-</code> prefix.
+                        Browse at <a href="https://fontawesome.com/icons" target="_blank" style="color:#3b82f6;">fontawesome.com/icons</a>.
+                    </div>
+                </div>
+
+                {{-- Parent Category --}}
+                <div class="form-group">
+                    <label for="parent_id" class="form-label">Parent Category</label>
+                    <select name="parent_id" id="parent_id" class="form-control">
+                        <option value="">— Top-level category —</option>
+                        @foreach($categories as $parent)
+                            <option value="{{ $parent->id }}"
+                                {{ old('parent_id') == $parent->id ? 'selected' : '' }}>
+                                {{ $parent->name }}
+                            </option>
+                        @endforeach
+                    </select>
+                    @error('parent_id')
+                        <div style="color:#ef4444;font-size:.8125rem;margin-top:.25rem;">{{ $message }}</div>
+                    @enderror
+                </div>
+
+                {{-- Sort Order --}}
+                <div class="form-group">
+                    <label for="sort_order" class="form-label">Sort Order</label>
+                    <input type="number" name="sort_order" id="sort_order"
+                           class="form-control"
+                           value="{{ old('sort_order', 0) }}"
+                           placeholder="0">
+                    @error('sort_order')
+                        <div style="color:#ef4444;font-size:.8125rem;margin-top:.25rem;">{{ $message }}</div>
+                    @enderror
+                    <div class="form-hint">Lower numbers appear first.</div>
+                </div>
+
+            </div>
+
+            {{-- Is Active --}}
+            <div class="form-group">
+                <label style="display:flex;align-items:center;gap:.625rem;cursor:pointer;">
+                    <input type="checkbox" name="is_active" id="is_active" value="1"
+                           {{ old('is_active', true) ? 'checked' : '' }}
+                           style="width:1rem;height:1rem;accent-color:#3b82f6;">
+                    <span class="form-label" style="margin:0;">
+                        Active
+                        <span style="font-weight:400;color:#94a3b8;font-size:.8125rem;">(visible on the site)</span>
+                    </span>
+                </label>
+            </div>
+
+            <hr style="border:none;border-top:1px solid #e2e8f0;margin:1.5rem 0;">
+
+            <div style="display:flex;gap:.75rem;">
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save"></i> Create Category
+                </button>
+                <a href="{{ route('admin.categories.index') }}" class="btn btn-secondary">
+                    Cancel
+                </a>
+            </div>
+
+        </form>
+    </div>
 </div>
 @endsection
 

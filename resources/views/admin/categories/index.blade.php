@@ -3,119 +3,105 @@
 @section('title', 'Categories')
 
 @section('content')
-<div class="container-fluid px-4">
+<div class="content-header">
+    <div>
+        <div class="content-title">Categories</div>
+        <div class="content-subtitle">Manage listing categories for Adsonrent</div>
+    </div>
+    <a href="{{ route('admin.categories.create') }}" class="btn btn-primary">
+        <i class="fas fa-plus"></i> Add Category
+    </a>
+</div>
 
-    <div class="d-flex align-items-center justify-content-between mb-4">
-        <div>
-            <h1 class="h3 mb-0 text-gray-800">Categories</h1>
-            <p class="text-muted small mb-0">Manage listing categories for Adsonrent</p>
-        </div>
-        <a href="{{ route('admin.categories.create') }}" class="btn btn-primary">
-            <i class="fas fa-plus me-1"></i> Create Category
-        </a>
+<div class="card">
+    <div class="card-header">
+        <span style="font-weight:700;color:#1e293b;">All Categories</span>
+        <span style="font-size:.8125rem;color:#64748b;">{{ $categories->total() }} total</span>
+    </div>
+    <div class="card-body" style="padding:0;">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Name</th>
+                    <th>Slug</th>
+                    <th>Icon</th>
+                    <th>Parent Category</th>
+                    <th>Status</th>
+                    <th>Sort Order</th>
+                    <th style="text-align:right;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @forelse($categories as $category)
+                    <tr>
+                        <td style="color:#94a3b8;font-size:.8125rem;">{{ $category->id }}</td>
+                        <td style="font-weight:600;color:#1e293b;">{{ $category->name }}</td>
+                        <td>
+                            <span style="font-family:monospace;font-size:.8125rem;color:#64748b;">{{ $category->slug }}</span>
+                        </td>
+                        <td>
+                            @if($category->icon)
+                                <span title="fa-{{ $category->icon }}">
+                                    <i class="fas fa-{{ $category->icon }}" style="margin-right:.375rem;"></i>
+                                    <span style="font-size:.8125rem;color:#64748b;">{{ $category->icon }}</span>
+                                </span>
+                            @else
+                                <span style="color:#94a3b8;">—</span>
+                            @endif
+                        </td>
+                        <td>
+                            @if($category->parent)
+                                <span class="badge badge-gray">{{ $category->parent->name }}</span>
+                            @else
+                                <span style="font-size:.8125rem;color:#94a3b8;">Top-level</span>
+                            @endif
+                        </td>
+                        <td>
+                            @if($category->is_active)
+                                <span class="badge badge-success">Active</span>
+                            @else
+                                <span class="badge badge-gray">Inactive</span>
+                            @endif
+                        </td>
+                        <td style="color:#475569;">{{ $category->sort_order ?? 0 }}</td>
+                        <td style="text-align:right;">
+                            <div style="display:inline-flex;gap:.375rem;">
+                                <a href="{{ route('admin.categories.edit', $category) }}" class="btn btn-sm btn-secondary">
+                                    <i class="fas fa-edit"></i> Edit
+                                </a>
+                                <form action="{{ route('admin.categories.destroy', $category) }}"
+                                      method="POST"
+                                      style="display:inline;"
+                                      onsubmit="return confirm('Delete category &quot;{{ addslashes($category->name) }}&quot;? This cannot be undone.')">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn btn-sm btn-danger">
+                                        <i class="fas fa-trash"></i> Delete
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="8" style="text-align:center;padding:3rem 1rem;color:#94a3b8;">
+                            <i class="fas fa-sitemap" style="font-size:2rem;display:block;margin-bottom:.75rem;"></i>
+                            No categories yet.
+                            <a href="{{ route('admin.categories.create') }}" style="color:#3b82f6;">Create the first category.</a>
+                        </td>
+                    </tr>
+                @endforelse
+            </tbody>
+        </table>
     </div>
 
-    @if(session('success'))
-        <div class="alert alert-success alert-dismissible fade show" role="alert">
-            {{ session('success') }}
-            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-        </div>
-    @endif
-
-    @if(session('error'))
-        <div class="alert alert-danger alert-dismissible fade show" role="alert">
-            {{ session('error') }}
-            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-        </div>
-    @endif
-
-    <div class="card shadow-sm">
-        <div class="card-body p-0">
-            <div class="table-responsive">
-                <table class="table table-hover align-middle mb-0">
-                    <thead class="table-light">
-                        <tr>
-                            <th class="ps-3">#</th>
-                            <th>Name</th>
-                            <th>Slug</th>
-                            <th>Icon</th>
-                            <th>Parent Category</th>
-                            <th>Status</th>
-                            <th>Sort Order</th>
-                            <th class="text-end pe-3">Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @forelse($categories as $category)
-                            <tr>
-                                <td class="ps-3 text-muted small">{{ $category->id }}</td>
-                                <td class="fw-semibold">{{ $category->name }}</td>
-                                <td>
-                                    <span class="font-monospace small text-muted">{{ $category->slug }}</span>
-                                </td>
-                                <td>
-                                    @if($category->icon)
-                                        <span title="fa-{{ $category->icon }}">
-                                            <i class="fas fa-{{ $category->icon }} me-1"></i>
-                                            <span class="small text-muted">{{ $category->icon }}</span>
-                                        </span>
-                                    @else
-                                        <span class="text-muted">—</span>
-                                    @endif
-                                </td>
-                                <td>
-                                    @if($category->parent)
-                                        <span class="badge bg-light text-dark border">
-                                            {{ $category->parent->name }}
-                                        </span>
-                                    @else
-                                        <span class="text-muted small">Top-level</span>
-                                    @endif
-                                </td>
-                                <td>
-                                    @if($category->is_active)
-                                        <span class="badge bg-success">Active</span>
-                                    @else
-                                        <span class="badge bg-secondary">Inactive</span>
-                                    @endif
-                                </td>
-                                <td>{{ $category->sort_order ?? 0 }}</td>
-                                <td class="text-end pe-3">
-                                    <a href="{{ route('admin.categories.edit', $category) }}"
-                                       class="btn btn-sm btn-outline-primary me-1">
-                                        <i class="fas fa-edit"></i> Edit
-                                    </a>
-                                    <form action="{{ route('admin.categories.destroy', $category) }}"
-                                          method="POST" class="d-inline"
-                                          onsubmit="return confirm('Delete category &quot;{{ addslashes($category->name) }}&quot;? This cannot be undone.')">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="btn btn-sm btn-outline-danger">
-                                            <i class="fas fa-trash"></i> Delete
-                                        </button>
-                                    </form>
-                                </td>
-                            </tr>
-                        @empty
-                            <tr>
-                                <td colspan="8" class="text-center py-5 text-muted">
-                                    <i class="fas fa-sitemap fa-2x mb-2 d-block"></i>
-                                    No categories yet.
-                                    <a href="{{ route('admin.categories.create') }}">Create the first category.</a>
-                                </td>
-                            </tr>
-                        @endforelse
-                    </tbody>
-                </table>
-            </div>
-        </div>
-
-        @if($categories->hasPages())
-            <div class="card-footer bg-white d-flex justify-content-end">
+    @if($categories->hasPages())
+        <div style="padding:1rem 1.5rem;border-top:1px solid #e2e8f0;display:flex;justify-content:flex-end;">
+            <ul class="pagination">
                 {{ $categories->links() }}
-            </div>
-        @endif
-    </div>
-
+            </ul>
+        </div>
+    @endif
 </div>
 @endsection

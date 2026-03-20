@@ -62,13 +62,18 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::patch('/dashboard/profile', [\App\Http\Controllers\ProfileController::class, 'updateDashboard'])->name('profile.update');
 
+    // Full profile edit (used by profile partials)
+    Route::get('/profile',   [\App\Http\Controllers\ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [\App\Http\Controllers\ProfileController::class, 'update']);
+    Route::delete('/profile', [\App\Http\Controllers\ProfileController::class, 'destroy'])->name('profile.destroy');
+
     Route::get('/dashboard/payments', function () {
         $payments = auth()->user()->payments()->latest()->get();
         return view('dashboard.payments', compact('payments'));
     })->name('dashboard.payments');
 
     Route::get('/dashboard/membership', function () {
-        $currentPlan = auth()->user()->membershipPlan;
+        $currentPlan = \App\Models\MembershipPlan::where('slug', auth()->user()->membership_type)->first();
         $plans = \App\Models\MembershipPlan::where('is_active', true)->get();
         return view('dashboard.membership', compact('currentPlan', 'plans'));
     })->name('dashboard.membership');
@@ -78,9 +83,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
     })->name('dashboard.notifications');
 
     // Resource routes
-    Route::resource('dashboard/business-profiles', \App\Http\Controllers\BusinessProfileController::class);
-    Route::resource('dashboard/listings',          \App\Http\Controllers\ListingController::class);
-    Route::resource('dashboard/ads',               \App\Http\Controllers\AdController::class);
+    Route::resource('dashboard/business-profiles', \App\Http\Controllers\BusinessProfileController::class)->names('business-profiles');
+    Route::resource('dashboard/listings',          \App\Http\Controllers\ListingController::class)->names('listings');
+    Route::resource('dashboard/ads',               \App\Http\Controllers\AdController::class)->names('ads');
 
     // Checkout (auth required)
     Route::get('/checkout/{plan}',     [\App\Http\Controllers\SubscriptionController::class, 'checkout'])->name('subscription.checkout');
@@ -95,6 +100,7 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::resource('users', \App\Http\Controllers\Admin\UserController::class);
     Route::post('users/{user}/suspend',  [\App\Http\Controllers\Admin\UserController::class, 'suspend'])->name('users.suspend');
     Route::post('users/{user}/activate', [\App\Http\Controllers\Admin\UserController::class, 'activate'])->name('users.activate');
+    Route::post('users/{user}/unlock',   [\App\Http\Controllers\Admin\UserController::class, 'unlock'])->name('users.unlock');
     Route::delete('users/{user}/delete', [\App\Http\Controllers\Admin\UserController::class, 'destroy'])->name('users.destroy');
 
     // Listings

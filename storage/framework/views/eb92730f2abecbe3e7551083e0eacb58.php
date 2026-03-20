@@ -1,773 +1,791 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="<?php echo e(str_replace('_', '-', app()->getLocale())); ?>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <?php echo $__env->yieldPushContent('meta'); ?>
     <meta name="csrf-token" content="<?php echo e(csrf_token()); ?>">
+    <meta name="robots" content="<?php echo e(settings('meta_robots', 'index, follow')); ?>">
+    <link rel="canonical" href="<?php echo e(url()->current()); ?>">
 
     <title><?php echo e($title ?? settings('meta_title', 'Adsonrent - Professional Business Directory')); ?></title>
-    <meta name="description" content="<?php echo e($description ?? settings('meta_description', 'Connect with verified businesses worldwide. Professional directory with quality listings.')); ?>">
-    <meta name="keywords" content="<?php echo e(settings('meta_keywords', 'business directory, b2b, professional services, verified businesses')); ?>">
-    <link rel="canonical" href="<?php echo e(url()->current()); ?>">
-    <meta name="robots" content="index, follow, max-image-preview:large">
 
-    <!-- Open Graph -->
+    <meta name="description" content="<?php echo e($description ?? settings('meta_description', 'Adsonrent is India\'s premier professional business directory. Discover verified businesses, post listings, and connect with buyers and sellers across India.')); ?>">
+    <meta name="keywords" content="<?php echo e(settings('meta_keywords', 'business directory India, B2B listings, Indian businesses, professional directory')); ?>">
+
+    
     <meta property="og:type" content="website">
-    <meta property="og:title" content="<?php echo e($title ?? settings('meta_title', 'Adsonrent')); ?>">
-    <meta property="og:description" content="<?php echo e($description ?? settings('meta_description')); ?>">
+    <meta property="og:url" content="<?php echo e(url()->current()); ?>">
+    <meta property="og:title" content="<?php echo e($title ?? settings('meta_title', 'Adsonrent - Professional Business Directory')); ?>">
+    <meta property="og:description" content="<?php echo e($description ?? settings('meta_description', 'India\'s premier professional business directory.')); ?>">
+    <meta property="og:image" content="<?php echo e(settings('og_image', asset('images/og-default.jpg'))); ?>">
     <meta property="og:site_name" content="<?php echo e(settings('site_name', 'Adsonrent')); ?>">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="<?php echo e($title ?? settings('meta_title', 'Adsonrent - Professional Business Directory')); ?>">
+    <meta name="twitter:description" content="<?php echo e($description ?? settings('meta_description', 'India\'s premier professional business directory.')); ?>">
+    <meta name="twitter:image" content="<?php echo e(settings('og_image', asset('images/og-default.jpg'))); ?>">
 
-    <!-- Fonts -->
+    <?php echo $__env->yieldPushContent('meta'); ?>
+
+    
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer">
 
     <style>
         :root {
-            --primary:        <?php echo e(settings('primary_color', '#2563eb')); ?>;
-            --primary-dark:   <?php echo e(settings('primary_dark_color', '#1d4ed8')); ?>;
-            --primary-light:  <?php echo e(settings('primary_light_color', '#60a5fa')); ?>;
-            --primary-50:     #eff6ff;
-            --primary-100:    #dbeafe;
-
-            --secondary:      <?php echo e(settings('secondary_color', '#059669')); ?>;
-            --secondary-dark: <?php echo e(settings('secondary_dark_color', '#047857')); ?>;
-
-            --accent:  #f59e0b;
+            --primary: <?php echo e(settings('primary_color', '#2563eb')); ?>;
+            --primary-dark: <?php echo e(settings('primary_dark_color', '#1d4ed8')); ?>;
+            --primary-light: <?php echo e(settings('primary_light_color', '#93c5fd')); ?>;
+            --primary-50: #eff6ff;
+            --primary-100: #dbeafe;
+            --secondary: <?php echo e(settings('secondary_color', '#7c3aed')); ?>;
             --success: <?php echo e(settings('success_color', '#10b981')); ?>;
-            --danger:  <?php echo e(settings('danger_color', '#ef4444')); ?>;
-
-            --dark:    <?php echo e(settings('dark_color', '#0f172a')); ?>;
-            --dark-700: #334155;
-            --dark-600: #475569;
-            --gray:    <?php echo e(settings('gray_color', '#64748b')); ?>;
-            --gray-400: #94a3b8;
-            --gray-300: #cbd5e1;
-            --gray-200: #e2e8f0;
-            --gray-100: #f1f5f9;
-            --light:   <?php echo e(settings('light_gray_color', '#f8fafc')); ?>;
-            --white:   #ffffff;
-
-            --gradient-start: <?php echo e(settings('gradient_start_color', '#2563eb')); ?>;
-            --gradient-end:   <?php echo e(settings('gradient_end_color', '#059669')); ?>;
-            --gradient:       linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
-            --gradient-dark:  linear-gradient(135deg, #0f172a, #1e293b);
-
-            --shadow-xs: 0 1px 2px rgba(0,0,0,.05);
-            --shadow-sm: 0 1px 3px rgba(0,0,0,.1), 0 1px 2px rgba(0,0,0,.06);
-            --shadow-md: 0 4px 6px rgba(0,0,0,.07), 0 2px 4px rgba(0,0,0,.06);
-            --shadow-lg: 0 10px 15px rgba(0,0,0,.1), 0 4px 6px rgba(0,0,0,.05);
-            --shadow-xl: 0 20px 25px rgba(0,0,0,.1), 0 8px 10px rgba(0,0,0,.04);
-
-            --radius-sm: .25rem;
-            --radius-md: .375rem;
-            --radius-lg: .5rem;
-            --radius-xl: .75rem;
-            --radius-2xl: 1rem;
-            --radius-full: 9999px;
-
-            --font-sans:    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            --font-heading: 'Plus Jakarta Sans', 'Inter', sans-serif;
-
-            --transition: 200ms cubic-bezier(.4,0,.2,1);
-            --transition-slow: 300ms cubic-bezier(.4,0,.2,1);
-
+            --warning: <?php echo e(settings('warning_color', '#f59e0b')); ?>;
+            --danger: <?php echo e(settings('danger_color', '#ef4444')); ?>;
+            --dark: <?php echo e(settings('dark_color', '#1f2937')); ?>;
+            --dark-600: #374151;
+            --dark-700: #111827;
+            --gray: <?php echo e(settings('gray_color', '#6b7280')); ?>;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-400: #9ca3af;
+            --gray-100: #f3f4f6;
+            --light: <?php echo e(settings('light_gray_color', '#f9fafb')); ?>;
+            --gradient: linear-gradient(135deg, <?php echo e(settings('gradient_start_color','#2563eb')); ?>, <?php echo e(settings('gradient_end_color','#7c3aed')); ?>);
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --radius-xl: 16px;
+            --radius-2xl: 20px;
+            --radius-3xl: 24px;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,.06);
+            --shadow-md: 0 4px 12px rgba(0,0,0,.08);
+            --shadow-lg: 0 8px 24px rgba(0,0,0,.12);
+            --shadow-xl: 0 16px 40px rgba(0,0,0,.15);
+            --transition: .2s ease;
+            --transition-slow: .3s ease;
             --header-h: 68px;
+            --font: 'Inter', 'Plus Jakarta Sans', sans-serif;
         }
 
-        *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
-
-        html { scroll-behavior:smooth; -webkit-font-smoothing:antialiased; }
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
         body {
-            font-family: var(--font-sans);
-            font-size: 1rem;
-            line-height: 1.625;
+            font-family: var(--font);
             color: var(--dark);
-            background: var(--white);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
+            background: var(--light);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
         }
 
-        h1,h2,h3,h4,h5,h6 {
-            font-family: var(--font-heading);
-            font-weight: 700;
-            line-height: 1.25;
-            letter-spacing: -0.025em;
-            color: var(--dark);
-        }
-
-        p { color: var(--gray); line-height: 1.625; }
-
-        a { color: var(--primary); text-decoration: none; transition: color var(--transition); }
-        a:hover { color: var(--primary-dark); }
-
+        a { text-decoration: none; color: inherit; }
         img { max-width: 100%; display: block; }
+        h1, h2, h3, h4, h5 { font-family: 'Plus Jakarta Sans', sans-serif; line-height: 1.3; }
+        ul { list-style: none; }
+        button { cursor: pointer; font-family: var(--font); }
 
-        /* ─── HEADER ─── */
+        /* ── Header ─────────────────────────────────────────────── */
         .site-header {
             position: sticky;
             top: 0;
             z-index: 1000;
             height: var(--header-h);
-            background: rgba(255,255,255,.97);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
+            background: #fff;
             border-bottom: 1px solid var(--gray-200);
             box-shadow: var(--shadow-sm);
         }
 
         .header-inner {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 0 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
             height: 100%;
-            display: flex;
-            align-items: center;
-            gap: 2rem;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+            gap: 24px;
         }
 
-        /* Logo */
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: .625rem;
-            text-decoration: none;
-            flex-shrink: 0;
-        }
-
-        .logo-mark {
-            width: 38px;
-            height: 38px;
-            border-radius: var(--radius-lg);
-            background: var(--gradient);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 1rem;
-            flex-shrink: 0;
-        }
-
-        .logo-name {
-            font-family: var(--font-heading);
-            font-size: 1.25rem;
+        .site-logo {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.5rem;
             font-weight: 800;
-            letter-spacing: -0.03em;
             background: var(--gradient);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
             white-space: nowrap;
+            flex-shrink: 0;
         }
 
-        /* Desktop Nav */
-        .main-nav {
+        .site-nav {
             display: flex;
             align-items: center;
-            gap: .25rem;
-            margin-left: auto;
+            gap: 4px;
         }
 
-        .nav-link {
-            display: inline-flex;
-            align-items: center;
-            gap: .375rem;
-            padding: .5rem .875rem;
-            border-radius: var(--radius-lg);
-            font-size: .875rem;
+        .site-nav a {
+            padding: 8px 14px;
+            border-radius: var(--radius-md);
+            font-size: .9rem;
             font-weight: 500;
-            color: var(--dark-700);
-            transition: all var(--transition);
-            white-space: nowrap;
+            color: var(--dark-600);
+            transition: background var(--transition), color var(--transition);
         }
 
-        .nav-link:hover {
-            background: var(--gray-100);
-            color: var(--primary);
-        }
-
-        .nav-link.active {
+        .site-nav a:hover,
+        .site-nav a.active {
             background: var(--primary-50);
             color: var(--primary);
         }
 
-        .nav-divider {
-            width: 1px;
-            height: 24px;
-            background: var(--gray-200);
-            margin: 0 .5rem;
-        }
-
-        /* Auth Buttons */
-        .btn {
-            display: inline-flex;
+        .header-actions {
+            display: flex;
             align-items: center;
-            gap: .375rem;
-            padding: .5rem 1.125rem;
-            border-radius: var(--radius-lg);
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .btn-login {
+            padding: 8px 18px;
+            border-radius: var(--radius-md);
             font-size: .875rem;
-            font-weight: 600;
-            cursor: pointer;
-            border: none;
-            transition: all var(--transition);
-            white-space: nowrap;
-            text-decoration: none;
-        }
-
-        .btn-primary {
-            background: var(--primary);
-            color: white;
-            box-shadow: var(--shadow-sm);
-        }
-        .btn-primary:hover {
-            background: var(--primary-dark);
-            transform: translateY(-1px);
-            box-shadow: var(--shadow-md);
-            color: white;
-        }
-
-        .btn-gradient {
-            background: var(--gradient);
-            color: white;
-            box-shadow: var(--shadow-md);
-        }
-        .btn-gradient:hover {
-            transform: translateY(-1px);
-            box-shadow: var(--shadow-lg);
-            color: white;
-        }
-
-        .btn-ghost {
-            background: transparent;
-            color: var(--dark-700);
-        }
-        .btn-ghost:hover {
-            background: var(--gray-100);
-            color: var(--dark);
-        }
-
-        .btn-outline {
-            background: transparent;
+            font-weight: 500;
             color: var(--primary);
             border: 1.5px solid var(--primary);
-        }
-        .btn-outline:hover {
-            background: var(--primary);
-            color: white;
+            background: transparent;
+            transition: background var(--transition), color var(--transition);
         }
 
-        /* Mobile menu button */
-        .mobile-toggle {
-            display: none;
-            width: 40px;
-            height: 40px;
-            border-radius: var(--radius-lg);
-            background: var(--gray-100);
+        .btn-login:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .btn-cta {
+            padding: 8px 18px;
+            border-radius: var(--radius-md);
+            font-size: .875rem;
+            font-weight: 600;
+            color: #fff;
+            background: var(--gradient);
             border: none;
-            cursor: pointer;
+            transition: opacity var(--transition), transform var(--transition);
+            white-space: nowrap;
+        }
+
+        .btn-cta:hover {
+            opacity: .92;
+            transform: translateY(-1px);
+        }
+
+        /* User dropdown */
+        .user-dropdown {
+            position: relative;
+        }
+
+        .user-dropdown-toggle {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px;
+            border-radius: var(--radius-md);
+            border: 1.5px solid var(--gray-200);
+            background: #fff;
+            font-size: .875rem;
+            font-weight: 500;
+            color: var(--dark);
+            transition: border-color var(--transition);
+        }
+
+        .user-dropdown-toggle:hover { border-color: var(--primary); }
+
+        .user-avatar {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--gradient);
+            display: flex;
             align-items: center;
             justify-content: center;
-            color: var(--dark);
-            font-size: 1rem;
-            margin-left: auto;
+            color: #fff;
+            font-size: .75rem;
+            font-weight: 700;
             flex-shrink: 0;
-            transition: all var(--transition);
-        }
-        .mobile-toggle:hover {
-            background: var(--gray-200);
         }
 
-        /* Mobile nav drawer */
+        .user-dropdown-menu {
+            display: none;
+            position: absolute;
+            top: calc(100% + 8px);
+            right: 0;
+            min-width: 200px;
+            background: #fff;
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            padding: 6px;
+            z-index: 200;
+        }
+
+        .user-dropdown:hover .user-dropdown-menu,
+        .user-dropdown.open .user-dropdown-menu { display: block; }
+
+        .user-dropdown-menu a,
+        .user-dropdown-menu button {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            padding: 9px 12px;
+            border-radius: var(--radius-md);
+            font-size: .875rem;
+            color: var(--dark-600);
+            background: none;
+            border: none;
+            text-align: left;
+            transition: background var(--transition);
+        }
+
+        .user-dropdown-menu a:hover,
+        .user-dropdown-menu button:hover {
+            background: var(--gray-100);
+            color: var(--primary);
+        }
+
+        .user-dropdown-menu .divider {
+            height: 1px;
+            background: var(--gray-200);
+            margin: 4px 0;
+        }
+
+        /* Mobile toggle */
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.25rem;
+            color: var(--dark);
+            padding: 6px;
+            border-radius: var(--radius-md);
+            transition: background var(--transition);
+        }
+
+        .mobile-toggle:hover { background: var(--gray-100); }
+
+        /* Mobile nav */
         .mobile-nav {
             display: none;
             position: fixed;
             top: var(--header-h);
             left: 0;
             right: 0;
-            background: white;
+            background: #fff;
             border-bottom: 1px solid var(--gray-200);
             box-shadow: var(--shadow-lg);
+            padding: 16px 24px 24px;
             z-index: 999;
-            padding: 1rem 1.5rem 1.5rem;
             flex-direction: column;
-            gap: .25rem;
+            gap: 4px;
         }
 
-        .mobile-nav.open {
-            display: flex;
+        .mobile-nav.open { display: flex; }
+
+        .mobile-nav a {
+            padding: 11px 14px;
+            border-radius: var(--radius-md);
+            font-size: .9rem;
+            font-weight: 500;
+            color: var(--dark-600);
+            transition: background var(--transition);
         }
 
-        .mobile-nav .nav-link {
-            padding: .75rem 1rem;
-            border-radius: var(--radius-lg);
-            font-size: 1rem;
-        }
+        .mobile-nav a:hover { background: var(--primary-50); color: var(--primary); }
 
         .mobile-nav-divider {
             height: 1px;
             background: var(--gray-200);
-            margin: .5rem 0;
+            margin: 8px 0;
         }
 
-        .mobile-nav .btn {
-            width: 100%;
-            justify-content: center;
-            padding: .75rem 1rem;
+        .mobile-nav-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .mobile-nav-actions .btn-login,
+        .mobile-nav-actions .btn-cta {
+            text-align: center;
+            padding: 11px;
+            display: block;
+        }
+
+        /* Flash messages */
+        .flash-messages {
+            position: relative;
+            z-index: 900;
+        }
+
+        .flash-alert {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 24px;
+            font-size: .875rem;
+            font-weight: 500;
+        }
+
+        .flash-alert-content { display: flex; align-items: center; gap: 10px; }
+
+        .flash-alert.flash-success {
+            background: #ecfdf5;
+            color: #065f46;
+            border-bottom: 1px solid #a7f3d0;
+        }
+
+        .flash-alert.flash-error {
+            background: #fef2f2;
+            color: #991b1b;
+            border-bottom: 1px solid #fecaca;
+        }
+
+        .flash-close {
+            background: none;
+            border: none;
             font-size: 1rem;
+            cursor: pointer;
+            opacity: .6;
+            padding: 0 4px;
+            color: inherit;
+            transition: opacity var(--transition);
         }
 
-        /* ─── MAIN ─── */
-        main { flex: 1; }
+        .flash-close:hover { opacity: 1; }
 
-        /* ─── FOOTER ─── */
+        /* ── Main ────────────────────────────────────────────────── */
+        main { min-height: calc(100vh - var(--header-h) - 300px); }
+
+        /* ── Footer ──────────────────────────────────────────────── */
         .site-footer {
-            background: var(--dark);
-            color: var(--gray-300);
-            padding: 4rem 0 0;
-            margin-top: auto;
+            background: #111827;
+            color: rgba(255,255,255,.8);
+            padding: 64px 0 0;
+            margin-top: 80px;
         }
 
         .footer-inner {
-            max-width: 1400px;
+            max-width: 1280px;
             margin: 0 auto;
-            padding: 0 1.5rem;
+            padding: 0 24px;
         }
 
-        .footer-grid {
+        .footer-top {
             display: grid;
-            grid-template-columns: 1.5fr repeat(3, 1fr);
-            gap: 3rem;
-            padding-bottom: 3rem;
-            border-bottom: 1px solid rgba(255,255,255,.08);
+            grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr;
+            gap: 40px;
+            padding-bottom: 48px;
+            border-bottom: 1px solid rgba(255,255,255,.1);
         }
 
-        /* Footer Logo — white text on dark */
-        .footer-logo {
-            display: flex;
-            align-items: center;
-            gap: .625rem;
-            text-decoration: none;
-            margin-bottom: 1rem;
-        }
-
-        .footer-logo-name {
-            font-family: var(--font-heading);
-            font-size: 1.25rem;
+        .footer-brand-col .brand-name {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.5rem;
             font-weight: 800;
-            color: white;
-            letter-spacing: -0.03em;
+            color: #fff;
+            display: block;
+            margin-bottom: 12px;
         }
 
-        .footer-brand p {
+        .footer-tagline {
             font-size: .875rem;
-            color: var(--gray-400);
             line-height: 1.7;
-            max-width: 260px;
-        }
-
-        .footer-section h5 {
-            color: white;
-            font-size: .75rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: .1em;
-            margin-bottom: 1.25rem;
-        }
-
-        .footer-links {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: .625rem;
-        }
-
-        .footer-links a {
-            color: var(--gray-400);
-            font-size: .875rem;
-            transition: color var(--transition);
-        }
-        .footer-links a:hover { color: white; }
-
-        .footer-bottom {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 1rem;
-            padding: 1.5rem 0;
-        }
-
-        .footer-bottom p {
-            font-size: .8125rem;
-            color: var(--gray-400);
+            color: rgba(255,255,255,.6);
+            margin-bottom: 20px;
         }
 
         .footer-social {
             display: flex;
-            gap: .75rem;
+            gap: 10px;
         }
 
         .footer-social a {
-            width: 38px;
-            height: 38px;
-            border-radius: var(--radius-full);
-            background: rgba(255,255,255,.08);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,.15);
             display: flex;
             align-items: center;
             justify-content: center;
-            color: var(--gray-400);
             font-size: .875rem;
-            transition: all var(--transition);
+            color: rgba(255,255,255,.7);
+            transition: background var(--transition), border-color var(--transition), color var(--transition);
         }
+
         .footer-social a:hover {
             background: var(--primary);
-            color: white;
-            transform: translateY(-2px);
+            border-color: var(--primary);
+            color: #fff;
         }
 
-        /* ─── COMMON COMPONENTS ─── */
-        .container {
-            max-width: 1280px;
-            margin: 0 auto;
-            padding: 0 1.5rem;
-        }
-
-        .section { padding: 5rem 1.5rem; }
-        .section-sm { padding: 3rem 1.5rem; }
-
-        .section-label {
-            display: inline-block;
-            font-size: .75rem;
+        .footer-col h4 {
+            font-size: .8rem;
             font-weight: 700;
-            color: var(--primary);
             text-transform: uppercase;
-            letter-spacing: .1em;
-            margin-bottom: .5rem;
+            letter-spacing: .08em;
+            color: rgba(255,255,255,.4);
+            margin-bottom: 16px;
         }
 
-        .badge {
-            display: inline-flex;
-            align-items: center;
-            gap: .25rem;
-            padding: .2rem .75rem;
-            border-radius: var(--radius-full);
-            font-size: .75rem;
-            font-weight: 600;
-        }
-        .badge-primary  { background: var(--primary-100); color: var(--primary); }
-        .badge-success  { background: #d1fae5; color: #065f46; }
-        .badge-warning  { background: #fef3c7; color: #92400e; }
-        .badge-verified { background: #d1fae5; color: #065f46; }
+        .footer-col ul li { margin-bottom: 10px; }
 
-        /* Card */
-        .card {
-            background: var(--white);
-            border-radius: var(--radius-2xl);
-            border: 1px solid var(--gray-200);
-            box-shadow: var(--shadow-sm);
-            overflow: hidden;
-            transition: all var(--transition-slow);
+        .footer-col ul li a {
+            font-size: .875rem;
+            color: rgba(255,255,255,.65);
+            transition: color var(--transition);
         }
-        .card:hover {
-            box-shadow: var(--shadow-lg);
-            transform: translateY(-4px);
-        }
-        .card-body { padding: 1.5rem; }
 
-        /* Alert flash messages */
-        .flash {
-            padding: .875rem 1.25rem;
-            border-radius: var(--radius-lg);
-            font-size: .9rem;
-            font-weight: 500;
-            margin-bottom: 1rem;
+        .footer-col ul li a:hover { color: #fff; }
+
+        .footer-bottom {
+            padding: 20px 0;
             display: flex;
             align-items: center;
-            gap: .625rem;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
         }
-        .flash-success { background: #d1fae5; color: #065f46; }
-        .flash-error   { background: #fee2e2; color: #991b1b; }
-        .flash-warning { background: #fef3c7; color: #92400e; }
-        .flash-info    { background: #dbeafe; color: #1e40af; }
 
-        /* ─── RESPONSIVE ─── */
+        .footer-copy {
+            font-size: .8rem;
+            color: rgba(255,255,255,.4);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-links a {
+            font-size: .8rem;
+            color: rgba(255,255,255,.4);
+            transition: color var(--transition);
+        }
+
+        .footer-links a:hover { color: rgba(255,255,255,.8); }
+
+        /* ── Responsive ───────────────────────────────────────────── */
         @media (max-width: 1024px) {
-            .main-nav { display: none; }
+            .site-nav { display: none; }
             .mobile-toggle { display: flex; }
         }
 
-        @media (min-width: 1025px) {
-            .mobile-toggle { display: none; }
-            .mobile-nav { display: none !important; }
-        }
-
         @media (max-width: 768px) {
-            .footer-grid {
+            .footer-top {
                 grid-template-columns: 1fr 1fr;
-                gap: 2rem;
             }
-
-            .footer-brand {
-                grid-column: 1 / -1;
-            }
-
-            .footer-brand p {
-                max-width: 100%;
-            }
+            .footer-brand-col { grid-column: 1 / -1; }
         }
 
         @media (max-width: 480px) {
-            .footer-grid {
-                grid-template-columns: 1fr;
-            }
+            .footer-top { grid-template-columns: 1fr; }
+            .header-inner { padding: 0 16px; }
         }
-
     </style>
 
     <?php echo $__env->yieldPushContent('styles'); ?>
 </head>
 <body>
 
-    <!-- JSON-LD Schemas -->
-    <script type="application/ld+json">
-    <?php echo json_encode([
-        '<?php $__contextArgs = [];
-if (context()->has($__contextArgs[0])) :
-if (isset($value)) { $__contextPrevious[] = $value; }
-$value = context()->get($__contextArgs[0]); ?>' => 'https://schema.org',
-        '@type'    => 'Organization',
-        'name'     => settings('site_name', 'Adsonrent'),
-        'url'      => config('app.url'),
-        'logo'     => asset('images/logo.png'),
-        'description' => settings('meta_description', 'Professional Business Directory'),
-        'sameAs'   => array_filter([
-            settings('facebook_link'),
-            settings('twitter_link'),
-            settings('linkedin_link'),
-        ]),
-    ], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES); ?>
-
-    </script>
-    <script type="application/ld+json">
-    <?php echo json_encode([
-        '<?php $__contextArgs = [];
-if (context()->has($__contextArgs[0])) :
-if (isset($value)) { $__contextPrevious[] = $value; }
-$value = context()->get($__contextArgs[0]); ?>' => 'https://schema.org',
-        '@type'    => 'WebSite',
-        'name'     => settings('site_name', 'Adsonrent'),
-        'url'      => config('app.url'),
-        'potentialAction' => [
-            '@type'       => 'SearchAction',
-            'target'      => config('app.url') . '/search?q={search_term_string}',
-            'query-input' => 'required name=search_term_string',
-        ],
-    ], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES); ?>
-
-    </script>
-
-    <!-- ═══ HEADER ═══ -->
+    
     <header class="site-header">
         <div class="header-inner">
-            <!-- Logo -->
-            <a href="<?php echo e(route('home')); ?>" class="logo">
-                <span class="logo-mark"><i class="fas fa-globe"></i></span>
-                <span class="logo-name"><?php echo e(settings('site_name', 'Adsonrent')); ?></span>
+            
+            <a href="<?php echo e(route('home')); ?>" class="site-logo">
+                <?php echo e(settings('site_name', 'Adsonrent')); ?>
+
             </a>
 
-            <!-- Desktop Navigation -->
-            <nav class="main-nav" aria-label="Main navigation">
-                <a href="<?php echo e(route('home')); ?>"        class="nav-link <?php echo e(request()->routeIs('home') ? 'active' : ''); ?>">Home</a>
-                <a href="<?php echo e(route('listings')); ?>"    class="nav-link <?php echo e(request()->routeIs('listings') ? 'active' : ''); ?>">Browse</a>
-                <a href="<?php echo e(route('categories')); ?>"  class="nav-link <?php echo e(request()->routeIs('categories') ? 'active' : ''); ?>">Categories</a>
-                <a href="<?php echo e(route('search')); ?>"      class="nav-link <?php echo e(request()->routeIs('search') ? 'active' : ''); ?>"><i class="fas fa-search" style="font-size:.75rem;"></i> Search</a>
-                <a href="<?php echo e(route('subscription.plans')); ?>" class="nav-link <?php echo e(request()->routeIs('subscription.plans') ? 'active' : ''); ?>">Pricing</a>
-
-                <div class="nav-divider"></div>
-
-                <?php if(auth()->guard()->check()): ?>
-                    <a href="<?php echo e(route('dashboard')); ?>" class="nav-link <?php echo e(request()->routeIs('dashboard') ? 'active' : ''); ?>">
-                        <i class="fas fa-th-large" style="font-size:.75rem;"></i> Dashboard
-                    </a>
-                    <form method="POST" action="<?php echo e(route('logout')); ?>" style="display:inline;">
-                        <?php echo csrf_field(); ?>
-                        <button type="submit" class="btn btn-ghost" style="font-size:.875rem;padding:.5rem .875rem;">
-                            <i class="fas fa-sign-out-alt"></i> Logout
-                        </button>
-                    </form>
-                <?php else: ?>
-                    <a href="<?php echo e(route('login')); ?>"    class="nav-link">Sign In</a>
-                    <a href="<?php echo e(route('register')); ?>" class="btn btn-gradient">
-                        <i class="fas fa-rocket"></i> Get Started
-                    </a>
-                <?php endif; ?>
+            
+            <nav class="site-nav">
+                <a href="<?php echo e(route('home')); ?>" class="<?php echo e(request()->routeIs('home') ? 'active' : ''); ?>">Home</a>
+                <a href="<?php echo e(route('listings')); ?>" class="<?php echo e(request()->routeIs('listings') ? 'active' : ''); ?>">Browse</a>
+                <a href="<?php echo e(route('categories')); ?>" class="<?php echo e(request()->routeIs('categories') ? 'active' : ''); ?>">Categories</a>
+                <a href="<?php echo e(route('subscription.plans')); ?>" class="<?php echo e(request()->routeIs('subscription.plans') ? 'active' : ''); ?>">Pricing</a>
+                <a href="<?php echo e(route('about')); ?>" class="<?php echo e(request()->routeIs('about') ? 'active' : ''); ?>">About</a>
             </nav>
 
-            <!-- Mobile hamburger -->
-            <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu" aria-expanded="false">
-                <i class="fas fa-bars" id="menuIcon"></i>
+            
+            <div class="header-actions">
+                <?php if(auth()->guard()->check()): ?>
+                    <div class="user-dropdown" id="userDropdown">
+                        <button class="user-dropdown-toggle" id="userDropdownToggle" aria-expanded="false">
+                            <span class="user-avatar"><?php echo e(strtoupper(substr(auth()->user()->name, 0, 1))); ?></span>
+                            <span><?php echo e(auth()->user()->name); ?></span>
+                            <i class="fas fa-chevron-down" style="font-size:.7rem; opacity:.6;"></i>
+                        </button>
+                        <div class="user-dropdown-menu">
+                            <a href="<?php echo e(route('dashboard')); ?>"><i class="fas fa-gauge-high" style="width:16px;"></i> Dashboard</a>
+                            <a href="<?php echo e(route('dashboard.profile')); ?>"><i class="fas fa-user" style="width:16px;"></i> My Profile</a>
+                            <a href="<?php echo e(route('business-profiles.index')); ?>"><i class="fas fa-building" style="width:16px;"></i> My Business</a>
+                            <a href="<?php echo e(route('listings.index')); ?>"><i class="fas fa-list" style="width:16px;"></i> My Listings</a>
+                            <div class="divider"></div>
+                            <form method="POST" action="<?php echo e(route('logout')); ?>">
+                                <?php echo csrf_field(); ?>
+                                <button type="submit"><i class="fas fa-right-from-bracket" style="width:16px;"></i> Logout</button>
+                            </form>
+                        </div>
+                    </div>
+                <?php else: ?>
+                    <a href="<?php echo e(route('login')); ?>" class="btn-login">Login</a>
+                    <a href="<?php echo e(route('register')); ?>" class="btn-cta">
+                        <i class="fas fa-plus" style="font-size:.75rem;"></i> List Your Business
+                    </a>
+                <?php endif; ?>
+            </div>
+
+            
+            <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation" aria-expanded="false">
+                <i class="fas fa-bars" id="mobileToggleIcon"></i>
             </button>
         </div>
     </header>
 
-    <!-- Mobile Navigation Drawer -->
-    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
-        <a href="<?php echo e(route('home')); ?>"        class="nav-link <?php echo e(request()->routeIs('home') ? 'active' : ''); ?>"><i class="fas fa-home fa-fw"></i> Home</a>
-        <a href="<?php echo e(route('listings')); ?>"    class="nav-link <?php echo e(request()->routeIs('listings') ? 'active' : ''); ?>"><i class="fas fa-list fa-fw"></i> Browse Listings</a>
-        <a href="<?php echo e(route('categories')); ?>"  class="nav-link <?php echo e(request()->routeIs('categories') ? 'active' : ''); ?>"><i class="fas fa-th-large fa-fw"></i> Categories</a>
-        <a href="<?php echo e(route('search')); ?>"      class="nav-link <?php echo e(request()->routeIs('search') ? 'active' : ''); ?>"><i class="fas fa-search fa-fw"></i> Search</a>
-        <a href="<?php echo e(route('subscription.plans')); ?>" class="nav-link <?php echo e(request()->routeIs('subscription.plans') ? 'active' : ''); ?>"><i class="fas fa-tag fa-fw"></i> Pricing</a>
-
+    
+    <nav class="mobile-nav" id="mobileNav" aria-hidden="true">
+        <a href="<?php echo e(route('home')); ?>"><i class="fas fa-house" style="width:18px; opacity:.6;"></i> Home</a>
+        <a href="<?php echo e(route('listings')); ?>"><i class="fas fa-th-large" style="width:18px; opacity:.6;"></i> Browse Listings</a>
+        <a href="<?php echo e(route('categories')); ?>"><i class="fas fa-grid-2" style="width:18px; opacity:.6;"></i> Categories</a>
+        <a href="<?php echo e(route('subscription.plans')); ?>"><i class="fas fa-tag" style="width:18px; opacity:.6;"></i> Pricing</a>
+        <a href="<?php echo e(route('about')); ?>"><i class="fas fa-circle-info" style="width:18px; opacity:.6;"></i> About</a>
         <div class="mobile-nav-divider"></div>
-
         <?php if(auth()->guard()->check()): ?>
-            <a href="<?php echo e(route('dashboard')); ?>" class="nav-link"><i class="fas fa-tachometer-alt fa-fw"></i> Dashboard</a>
-            <form method="POST" action="<?php echo e(route('logout')); ?>">
+            <a href="<?php echo e(route('dashboard')); ?>"><i class="fas fa-gauge-high" style="width:18px; opacity:.6;"></i> Dashboard</a>
+            <a href="<?php echo e(route('dashboard.profile')); ?>"><i class="fas fa-user" style="width:18px; opacity:.6;"></i> My Profile</a>
+            <form method="POST" action="<?php echo e(route('logout')); ?>" style="display:contents;">
                 <?php echo csrf_field(); ?>
-                <button type="submit" class="btn btn-ghost">
-                    <i class="fas fa-sign-out-alt"></i> Logout
+                <button type="submit" style="display:flex; align-items:center; gap:10px; padding:11px 14px; border-radius:var(--radius-md); font-size:.9rem; font-weight:500; color:var(--danger); background:none; border:none; width:100%; text-align:left; cursor:pointer;">
+                    <i class="fas fa-right-from-bracket" style="width:18px; opacity:.6;"></i> Logout
                 </button>
             </form>
         <?php else: ?>
-            <a href="<?php echo e(route('login')); ?>"    class="btn btn-outline">Sign In</a>
-            <a href="<?php echo e(route('register')); ?>" class="btn btn-gradient"><i class="fas fa-rocket"></i> Get Started</a>
+            <div class="mobile-nav-actions">
+                <a href="<?php echo e(route('login')); ?>" class="btn-login">Login</a>
+                <a href="<?php echo e(route('register')); ?>" class="btn-cta">List Your Business Free</a>
+            </div>
         <?php endif; ?>
     </nav>
 
-    <!-- Flash Messages -->
-    <?php if(session('success')): ?>
-        <div class="container" style="padding-top:1rem;">
-            <div class="flash flash-success"><i class="fas fa-check-circle"></i> <?php echo e(session('success')); ?></div>
-        </div>
-    <?php endif; ?>
-    <?php if(session('error')): ?>
-        <div class="container" style="padding-top:1rem;">
-            <div class="flash flash-error"><i class="fas fa-exclamation-circle"></i> <?php echo e(session('error')); ?></div>
-        </div>
-    <?php endif; ?>
+    
+    <div class="flash-messages">
+        <?php if(session('success')): ?>
+            <div class="flash-alert flash-success" role="alert" id="flash-success">
+                <div class="flash-alert-content">
+                    <i class="fas fa-circle-check"></i>
+                    <span><?php echo e(session('success')); ?></span>
+                </div>
+                <button class="flash-close" onclick="this.parentElement.remove()" aria-label="Dismiss">&times;</button>
+            </div>
+        <?php endif; ?>
+        <?php if(session('error') || $errors->any()): ?>
+            <div class="flash-alert flash-error" role="alert" id="flash-error">
+                <div class="flash-alert-content">
+                    <i class="fas fa-circle-exclamation"></i>
+                    <span><?php echo e(session('error') ?? $errors->first()); ?></span>
+                </div>
+                <button class="flash-close" onclick="this.parentElement.remove()" aria-label="Dismiss">&times;</button>
+            </div>
+        <?php endif; ?>
+    </div>
 
-    <!-- ═══ MAIN CONTENT ═══ -->
+    
     <main>
         <?php echo e($slot); ?>
 
     </main>
 
-    <!-- ═══ FOOTER ═══ -->
+    
     <footer class="site-footer">
         <div class="footer-inner">
-            <div class="footer-grid">
-                <!-- Brand -->
-                <div class="footer-brand">
-                    <a href="<?php echo e(route('home')); ?>" class="footer-logo">
-                        <span class="logo-mark"><i class="fas fa-globe"></i></span>
-                        <span class="footer-logo-name"><?php echo e(settings('site_name', 'Adsonrent')); ?></span>
-                    </a>
-                    <p>The professional business directory connecting verified businesses with customers worldwide. Quality listings, trusted reviews.</p>
+            <div class="footer-top">
+                
+                <div class="footer-brand-col">
+                    <span class="brand-name"><?php echo e(settings('site_name', 'Adsonrent')); ?></span>
+                    <p class="footer-tagline">India's premier professional business directory. Connect with verified businesses, post listings, and grow your brand across India and beyond.</p>
+                    <div class="footer-social">
+                        <?php if(settings('facebook_url')): ?>
+                            <a href="<?php echo e(settings('facebook_url')); ?>" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <?php else: ?>
+                            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <?php endif; ?>
+                        <a href="<?php echo e(settings('twitter_url', '#')); ?>" target="_blank" rel="noopener" aria-label="Twitter / X"><i class="fab fa-x-twitter"></i></a>
+                        <a href="<?php echo e(settings('instagram_url', '#')); ?>" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="<?php echo e(settings('linkedin_url', '#')); ?>" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="<?php echo e(settings('youtube_url', '#')); ?>" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
                 </div>
 
-                <!-- Platform -->
-                <div class="footer-section">
-                    <h5>Platform</h5>
-                    <ul class="footer-links">
-                        <li><a href="<?php echo e(route('listings')); ?>">Browse Listings</a></li>
-                        <li><a href="<?php echo e(route('categories')); ?>">Categories</a></li>
-                        <li><a href="<?php echo e(route('subscription.plans')); ?>">Pricing</a></li>
-                        <li><a href="<?php echo e(route('search')); ?>">Search</a></li>
-                    </ul>
-                </div>
-
-                <!-- Company -->
-                <div class="footer-section">
-                    <h5>Company</h5>
-                    <ul class="footer-links">
+                
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
                         <li><a href="<?php echo e(route('about')); ?>">About Us</a></li>
-                        <li><a href="<?php echo e(route('contact')); ?>">Contact</a></li>
                         <li><a href="<?php echo e(route('blog')); ?>">Blog</a></li>
                         <li><a href="<?php echo e(route('careers')); ?>">Careers</a></li>
+                        <li><a href="<?php echo e(route('contact')); ?>">Contact Us</a></li>
                     </ul>
                 </div>
 
-                <!-- Legal -->
-                <div class="footer-section">
-                    <h5>Legal</h5>
-                    <ul class="footer-links">
+                
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <ul>
                         <li><a href="<?php echo e(route('privacy')); ?>">Privacy Policy</a></li>
                         <li><a href="<?php echo e(route('terms')); ?>">Terms of Service</a></li>
                         <li><a href="<?php echo e(route('cookies')); ?>">Cookie Policy</a></li>
                         <li><a href="<?php echo e(route('gdpr')); ?>">GDPR</a></li>
                     </ul>
                 </div>
+
+                
+                <div class="footer-col">
+                    <h4>Categories</h4>
+                    <ul>
+                        <li><a href="<?php echo e(route('categories')); ?>">Technology</a></li>
+                        <li><a href="<?php echo e(route('categories')); ?>">Professional Services</a></li>
+                        <li><a href="<?php echo e(route('categories')); ?>">Manufacturing</a></li>
+                        <li><a href="<?php echo e(route('categories')); ?>">Health &amp; Wellness</a></li>
+                    </ul>
+                </div>
+
+                
+                <div class="footer-col">
+                    <h4>Connect</h4>
+                    <ul>
+                        <li>
+                            <a href="mailto:<?php echo e(settings('contact_email', 'hello@adsonrent.com')); ?>">
+                                <i class="fas fa-envelope" style="width:14px; margin-right:6px; opacity:.6;"></i>
+                                <?php echo e(settings('contact_email', 'hello@adsonrent.com')); ?>
+
+                            </a>
+                        </li>
+                        <li>
+                            <a href="tel:<?php echo e(settings('contact_phone', '+91-9999999999')); ?>">
+                                <i class="fas fa-phone" style="width:14px; margin-right:6px; opacity:.6;"></i>
+                                <?php echo e(settings('contact_phone', '+91-9999999999')); ?>
+
+                            </a>
+                        </li>
+                        <?php if(settings('contact_address')): ?>
+                        <li>
+                            <span style="display:flex; gap:6px; font-size:.875rem; color:rgba(255,255,255,.65);">
+                                <i class="fas fa-location-dot" style="width:14px; margin-right:6px; opacity:.6; flex-shrink:0; margin-top:3px;"></i>
+                                <?php echo e(settings('contact_address')); ?>
+
+                            </span>
+                        </li>
+                        <?php endif; ?>
+                        <li>
+                            <a href="<?php echo e(route('subscription.plans')); ?>" style="color:var(--primary-light);">
+                                <i class="fas fa-star" style="width:14px; margin-right:6px;"></i> List Your Business
+                            </a>
+                        </li>
+                    </ul>
+                </div>
             </div>
 
-            <!-- Bottom bar -->
             <div class="footer-bottom">
-                <p>&copy; <?php echo e(date('Y')); ?> <?php echo e(settings('site_name', 'Adsonrent')); ?>. All rights reserved.</p>
-                <div class="footer-social">
-                    <a href="<?php echo e(settings('facebook_link', '#')); ?>"  aria-label="Facebook" <?php echo e(settings('facebook_link') ? 'target=_blank' : ''); ?>>
-                        <i class="fab fa-facebook-f"></i>
-                    </a>
-                    <a href="<?php echo e(settings('twitter_link', '#')); ?>"   aria-label="Twitter"  <?php echo e(settings('twitter_link') ? 'target=_blank' : ''); ?>>
-                        <i class="fab fa-x-twitter"></i>
-                    </a>
-                    <a href="<?php echo e(settings('linkedin_link', '#')); ?>"  aria-label="LinkedIn" <?php echo e(settings('linkedin_link') ? 'target=_blank' : ''); ?>>
-                        <i class="fab fa-linkedin-in"></i>
-                    </a>
-                    <a href="<?php echo e(settings('instagram_link', '#')); ?>" aria-label="Instagram" <?php echo e(settings('instagram_link') ? 'target=_blank' : ''); ?>>
-                        <i class="fab fa-instagram"></i>
-                    </a>
+                <p class="footer-copy">
+                    &copy; <?php echo e(date('Y')); ?> <?php echo e(settings('site_name', 'Adsonrent')); ?>. All rights reserved. Made with <i class="fas fa-heart" style="color:#ef4444; font-size:.7rem;"></i> in India.
+                </p>
+                <div class="footer-links">
+                    <a href="<?php echo e(route('privacy')); ?>">Privacy</a>
+                    <a href="<?php echo e(route('terms')); ?>">Terms</a>
+                    <a href="/sitemap.xml">Sitemap</a>
                 </div>
             </div>
         </div>
     </footer>
 
-    <?php echo $__env->yieldPushContent('scripts'); ?>
-
+    
     <script>
-    // ── Mobile Menu Toggle ──
-    (function () {
-        const toggle = document.getElementById('mobileToggle');
-        const nav    = document.getElementById('mobileNav');
-        const icon   = document.getElementById('menuIcon');
+        // Mobile nav toggle
+        (function () {
+            const toggle = document.getElementById('mobileToggle');
+            const nav    = document.getElementById('mobileNav');
+            const icon   = document.getElementById('mobileToggleIcon');
 
-        if (!toggle || !nav) return;
+            if (!toggle || !nav) return;
 
-        toggle.addEventListener('click', function () {
-            const isOpen = nav.classList.toggle('open');
-            toggle.setAttribute('aria-expanded', isOpen);
-            icon.className = isOpen ? 'fas fa-times' : 'fas fa-bars';
-        });
-
-        // Close when a link is clicked
-        nav.querySelectorAll('a').forEach(function (link) {
-            link.addEventListener('click', function () {
-                nav.classList.remove('open');
-                toggle.setAttribute('aria-expanded', 'false');
-                icon.className = 'fas fa-bars';
+            toggle.addEventListener('click', function (e) {
+                e.stopPropagation();
+                const isOpen = nav.classList.toggle('open');
+                toggle.setAttribute('aria-expanded', isOpen);
+                nav.setAttribute('aria-hidden', !isOpen);
+                icon.className = isOpen ? 'fas fa-times' : 'fas fa-bars';
             });
-        });
 
-        // Close on outside click
-        document.addEventListener('click', function (e) {
-            if (!nav.contains(e.target) && !toggle.contains(e.target)) {
-                nav.classList.remove('open');
-                toggle.setAttribute('aria-expanded', 'false');
-                icon.className = 'fas fa-bars';
-            }
-        });
-    })();
+            document.addEventListener('click', function (e) {
+                if (nav.classList.contains('open') && !nav.contains(e.target) && !toggle.contains(e.target)) {
+                    nav.classList.remove('open');
+                    toggle.setAttribute('aria-expanded', 'false');
+                    nav.setAttribute('aria-hidden', 'true');
+                    icon.className = 'fas fa-bars';
+                }
+            });
 
-    // ── Lazy-load all content images ──
-    document.querySelectorAll('img:not([loading])').forEach(function(img) {
-        img.setAttribute('loading', 'lazy');
-    });
+            // Close on escape
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && nav.classList.contains('open')) {
+                    nav.classList.remove('open');
+                    toggle.setAttribute('aria-expanded', 'false');
+                    nav.setAttribute('aria-hidden', 'true');
+                    icon.className = 'fas fa-bars';
+                    toggle.focus();
+                }
+            });
+        })();
+
+        // User dropdown toggle (click-based)
+        (function () {
+            const dropdown = document.getElementById('userDropdown');
+            const toggleBtn = document.getElementById('userDropdownToggle');
+            if (!dropdown || !toggleBtn) return;
+
+            toggleBtn.addEventListener('click', function (e) {
+                e.stopPropagation();
+                const isOpen = dropdown.classList.toggle('open');
+                toggleBtn.setAttribute('aria-expanded', isOpen);
+            });
+
+            document.addEventListener('click', function (e) {
+                if (!dropdown.contains(e.target)) {
+                    dropdown.classList.remove('open');
+                    toggleBtn.setAttribute('aria-expanded', 'false');
+                }
+            });
+        })();
+
+        // Auto-dismiss flash messages after 6 seconds
+        (function () {
+            ['flash-success', 'flash-error'].forEach(function (id) {
+                const el = document.getElementById(id);
+                if (el) setTimeout(function () { el.remove(); }, 6000);
+            });
+        })();
+
+        // Lazy loading for images
+        document.querySelectorAll('img:not([loading])').forEach(function (img) {
+            img.setAttribute('loading', 'lazy');
+        });
     </script>
+
+    <?php echo $__env->yieldPushContent('scripts'); ?>
 </body>
 </html>
 <?php /**PATH C:\Users\vvive\Herd\wisdom-lead\resources\views/components/layouts/app.blade.php ENDPATH**/ ?>

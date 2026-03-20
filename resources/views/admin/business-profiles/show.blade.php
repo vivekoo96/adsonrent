@@ -3,6 +3,10 @@
 @section('title', 'Business: ' . $businessProfile->business_name)
 
 @section('content')
+@php
+    $services = is_array($businessProfile->services) ? $businessProfile->services : (json_decode($businessProfile->services, true) ?? []);
+    $gallery = is_array($businessProfile->gallery) ? $businessProfile->gallery : (json_decode($businessProfile->gallery, true) ?? []);
+@endphp
 <div class="content-header">
     <div>
         <div style="font-size:.875rem;color:#64748b;margin-bottom:.375rem;">
@@ -165,11 +169,11 @@
                 @endif
 
                 {{-- Services --}}
-                @if($businessProfile->services && count($businessProfile->services) > 0)
+                @if(count($services) > 0)
                 <div style="padding-top:1.25rem;border-top:1px solid #e2e8f0;margin-top:1.25rem;">
                     <div class="detail-label">Services</div>
                     <div style="display:flex;gap:.375rem;flex-wrap:wrap;margin-top:.5rem;">
-                        @foreach($businessProfile->services as $service)
+                        @foreach($services as $service)
                             <span style="background:#f0f9ff;color:#0284c7;padding:.2rem .6rem;border-radius:9999px;font-size:.8125rem;">{{ $service }}</span>
                         @endforeach
                     </div>
@@ -396,14 +400,14 @@
 </div>
 
 {{-- Gallery --}}
-@if($businessProfile->gallery && count($businessProfile->gallery) > 0)
+@if(count($gallery) > 0)
 <div class="card" style="margin-top:1.5rem;">
     <div class="card-header">
-        <div style="font-weight:700;color:#1e293b;"><i class="fas fa-images" style="color:#8b5cf6;margin-right:.5rem;"></i>Gallery ({{ count($businessProfile->gallery) }})</div>
+        <div style="font-weight:700;color:#1e293b;"><i class="fas fa-images" style="color:#8b5cf6;margin-right:.5rem;"></i>Gallery ({{ count($gallery) }})</div>
     </div>
     <div class="card-body">
         <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.75rem;">
-            @foreach($businessProfile->gallery as $image)
+            @foreach($gallery as $image)
                 <div style="border-radius:8px;overflow:hidden;border:1px solid #e2e8f0;aspect-ratio:1;background:#f8fafc;">
                     <img src="{{ asset('storage/' . $image) }}" alt="Gallery"
                         style="width:100%;height:100%;object-fit:cover;"

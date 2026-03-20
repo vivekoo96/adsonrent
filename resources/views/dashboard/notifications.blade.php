@@ -6,7 +6,7 @@
 
 @php
     $notifications = auth()->user()->notifications()->latest()->get();
-    $unreadCount   = $notifications->where('is_read', false)->count();
+    $unreadCount   = $notifications->whereNull('read_at')->count();
 @endphp
 
 <style>
@@ -177,7 +177,7 @@
             @foreach($notifications as $notification)
             @php
                 $type    = $notification->type ?? 'info';
-                $isRead  = $notification->is_read ?? false;
+                $isRead  = $notification->read_at !== null;
 
                 $iconClass = match($type) {
                     'success'  => 'notif-icon-success',

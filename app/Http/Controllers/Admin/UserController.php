@@ -70,6 +70,13 @@ class UserController extends Controller
         return back()->with('success', 'User activated successfully');
     }
 
+    public function unlock(User $user)
+    {
+        $user->update(['login_attempts' => 0, 'locked_until' => null]);
+
+        return back()->with('success', 'User account unlocked successfully');
+    }
+
     public function destroy(User $user)
     {
         if ($user->is_admin) {

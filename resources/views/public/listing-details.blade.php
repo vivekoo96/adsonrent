@@ -1,18 +1,24 @@
 <x-layouts.app :title="$listing->title . ' – ' . settings('site_name', 'Adsonrent')">
 
+    @php
+        $imgs = is_array($listing->images) ? $listing->images : (json_decode($listing->images, true) ?? []);
+        $tags = is_array($listing->tags) ? $listing->tags : (json_decode($listing->tags, true) ?? []);
+        $contactMethods = is_array($listing->contact_methods) ? $listing->contact_methods : (json_decode($listing->contact_methods, true) ?? []);
+    @endphp
+
     @push('meta')
         <meta name="description" content="{{ Str::limit(strip_tags($listing->description), 160) }}">
         <meta property="og:title" content="{{ $listing->title }}">
         <meta property="og:description" content="{{ Str::limit(strip_tags($listing->description), 160) }}">
-        @if($listing->images && count($listing->images) > 0)
-            <meta property="og:image" content="{{ asset('storage/' . $listing->images[0]) }}">
+        @if(count($imgs) > 0)
+            <meta property="og:image" content="{{ asset('storage/' . $imgs[0]) }}">
         @endif
     @endpush
 
     @push('meta')
-        {!! $serviceSchema ?? '' !!}
-        {!! $faqSchema ?? '' !!}
-        {!! $breadcrumbSchema ?? '' !!}
+        @if(!empty($serviceSchema))<script type="application/ld+json">{!! json_encode($serviceSchema, JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES) !!}</script>@endif
+        @if(!empty($faqSchema))<script type="application/ld+json">{!! json_encode($faqSchema, JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES) !!}</script>@endif
+        @if(!empty($breadcrumbSchema))<script type="application/ld+json">{!! json_encode($breadcrumbSchema, JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES) !!}</script>@endif
     @endpush
 
     @push('styles')
@@ -543,8 +549,8 @@
                 {{-- Gallery --}}
                 <div class="gallery">
                     <div class="gallery-main">
-                        @if($listing->images && count($listing->images) > 0)
-                            <img src="{{ asset('storage/' . $listing->images[0]) }}"
+                        @if(count($imgs) > 0)
+                            <img src="{{ asset('storage/' . $imgs[0]) }}"
                                  alt="{{ $listing->title }}"
                                  id="mainImage"
                                  loading="eager">
@@ -556,9 +562,9 @@
                         @endif
                     </div>
 
-                    @if($listing->images && count($listing->images) > 1)
+                    @if(count($imgs) > 1)
                     <div class="gallery-thumbs">
-                        @foreach($listing->images as $i => $img)
+                        @foreach($imgs as $i => $img)
                         <div class="thumb {{ $i === 0 ? 'active' : '' }}"
                              onclick="switchImg('{{ asset('storage/' . $img) }}', this)"
                              role="button"
@@ -581,9 +587,9 @@
                     <div class="card-body">
                         <div class="description-text">{{ $listing->description }}</div>
 
-                        @if($listing->tags && count($listing->tags) > 0)
+                        @if(count($tags) > 0)
                         <div class="tags-list">
-                            @foreach($listing->tags as $tag)
+                            @foreach($tags as $tag)
                                 <span class="tag"><i class="fas fa-tag"></i> {{ $tag }}</span>
                             @endforeach
                         </div>
@@ -600,8 +606,9 @@
                         @foreach($relatedListings as $related)
                         <a href="{{ route('public.listing.show', $related->slug) }}" class="related-card">
                             <div class="related-card-img">
-                                @if($related->images && count($related->images) > 0)
-                                    <img src="{{ asset('storage/' . $related->images[0]) }}" alt="{{ $related->title }}" loading="lazy">
+                                @php $relatedImgs = is_array($related->images) ? $related->images : (json_decode($related->images, true) ?? []); @endphp
+                                @if(count($relatedImgs) > 0)
+                                    <img src="{{ asset('storage/' . $relatedImgs[0]) }}" alt="{{ $related->title }}" loading="lazy">
                                 @else
                                     <div class="related-card-img-placeholder"><i class="fas fa-image"></i></div>
                                 @endif
@@ -632,7 +639,8 @@
                         <div style="margin-bottom:12px;">
                             @if($listing->businessProfile?->categories->first())
                                 <span class="category-badge">
-                                    <i class="{{ $listing->businessProfile->categories->first()->icon ?? 'fas fa-briefcase' }}"></i>
+                                    @php $catIcon = $listing->businessProfile->categories->first()->icon ?? ''; @endphp
+                                    <i class="{{ $catIcon ? (str_starts_with($catIcon, 'fa') ? $catIcon : 'fas fa-'.$catIcon) : 'fas fa-briefcase' }}"></i>
                                     {{ $listing->businessProfile->categories->first()->name }}
                                 </span>
                             @endif

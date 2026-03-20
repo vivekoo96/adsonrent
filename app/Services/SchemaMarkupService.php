@@ -150,8 +150,9 @@ class SchemaMarkupService
         }
 
         // Images
-        if ($listing->images && count($listing->images) > 0) {
-            $schema['image'] = collect($listing->images)->map(function ($image) {
+        $images = is_array($listing->images) ? $listing->images : (json_decode($listing->images, true) ?? []);
+        if (count($images) > 0) {
+            $schema['image'] = collect($images)->map(function ($image) {
                 return asset('storage/' . $image);
             })->toArray();
         }
@@ -287,9 +288,10 @@ class SchemaMarkupService
 
         // Provider question
         if ($listing->businessProfile) {
+            $location = $listing->businessProfile->city ?? $listing->businessProfile->country ?? 'your area';
             $faqs[] = [
                 'question' => "Who provides {$listing->title}?",
-                'answer' => "This service is provided by {$businessName}, located in {$listing->businessProfile->city ?? $listing->businessProfile->country ?? 'your area'}.",
+                'answer' => "This service is provided by {$businessName}, located in {$location}.",
             ];
         }
 

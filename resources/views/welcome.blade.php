@@ -586,8 +586,9 @@
             @foreach($latestListings as $listing)
             <a href="{{ route('public.listing.show', $listing->slug) }}" class="listing-card">
                 <div class="listing-card-img">
-                    @if($listing->images && count($listing->images) > 0)
-                        <img src="{{ asset('storage/' . $listing->images[0]) }}" alt="{{ $listing->title }}" loading="lazy">
+                    @php $imgs = is_array($listing->images) ? $listing->images : (json_decode($listing->images, true) ?? []); @endphp
+                    @if(count($imgs) > 0)
+                        <img src="{{ asset('storage/' . $imgs[0]) }}" alt="{{ $listing->title }}" loading="lazy">
                     @else
                         <div class="listing-card-img-placeholder">
                             <i class="fas fa-image"></i>
@@ -650,7 +651,7 @@
                 <a href="{{ route('category.show', $cat->slug) }}" class="category-card">
                     <div class="category-icon">
                         @if($cat->icon)
-                            <i class="{{ $cat->icon }}"></i>
+                            <i class="{{ str_starts_with($cat->icon, 'fa') ? $cat->icon : 'fas fa-'.$cat->icon }}"></i>
                         @else
                             <i class="fas fa-briefcase"></i>
                         @endif

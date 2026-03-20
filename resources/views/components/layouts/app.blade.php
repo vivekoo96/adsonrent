@@ -531,8 +531,8 @@
                         <div class="user-dropdown-menu">
                             <a href="{{ route('dashboard') }}"><i class="fas fa-gauge-high" style="width:16px;"></i> Dashboard</a>
                             <a href="{{ route('dashboard.profile') }}"><i class="fas fa-user" style="width:16px;"></i> My Profile</a>
-                            <a href="{{ route('dashboard/business-profiles.index') }}"><i class="fas fa-building" style="width:16px;"></i> My Business</a>
-                            <a href="{{ route('dashboard/listings.index') }}"><i class="fas fa-list" style="width:16px;"></i> My Listings</a>
+                            <a href="{{ route('business-profiles.index') }}"><i class="fas fa-building" style="width:16px;"></i> My Business</a>
+                            <a href="{{ route('listings.index') }}"><i class="fas fa-list" style="width:16px;"></i> My Listings</a>
                             <div class="divider"></div>
                             <form method="POST" action="{{ route('logout') }}">
                                 @csrf
@@ -701,7 +701,7 @@
                 <div class="footer-links">
                     <a href="{{ route('privacy') }}">Privacy</a>
                     <a href="{{ route('terms') }}">Terms</a>
-                    <a href="{{ route('sitemap') ?? '#' }}">Sitemap</a>
+                    <a href="/sitemap.xml">Sitemap</a>
                 </div>
             </div>
         </div>

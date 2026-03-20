@@ -46,9 +46,9 @@ class LoginRequest extends FormRequest
         $user = User::where('email', $this->email)->first();
         
         if ($user && $user->isLocked()) {
-            $minutes = now()->diffInMinutes($user->locked_until);
+            $minutes = ceil(now()->diffInSeconds($user->locked_until) / 60);
             throw ValidationException::withMessages([
-                'email' => "Account is temporarily locked. Please try again in {$minutes} minutes.",
+                'email' => "Account is temporarily locked. Please try again in {$minutes} minute(s).",
             ]);
         }
 

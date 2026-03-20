@@ -233,7 +233,7 @@
         <p>{{ $listings->count() }} total {{ Str::plural('listing', $listings->count()) }}</p>
     </div>
     @if($canCreateMore)
-        <a href="{{ route('dashboard/listings.create') }}" class="btn-primary">
+        <a href="{{ route('listings.create') }}" class="btn-primary">
             <i class="fas fa-plus"></i> Create Listing
         </a>
     @endif
@@ -260,7 +260,7 @@
         <h2>No Listings Yet</h2>
         <p>Create your first listing to showcase your products or services.</p>
         @if($canCreateMore)
-            <a href="{{ route('dashboard/listings.create') }}" class="btn-primary" style="width:fit-content; margin:0 auto;">
+            <a href="{{ route('listings.create') }}" class="btn-primary" style="width:fit-content; margin:0 auto;">
                 <i class="fas fa-plus"></i> Create Listing
             </a>
         @endif
@@ -323,7 +323,7 @@
                     </div>
                 </div>
                 <div class="listing-card-actions">
-                    <a href="{{ route('dashboard/listings.edit', $listing) }}" class="btn-sm btn-sm-edit">
+                    <a href="{{ route('listings.edit', $listing) }}" class="btn-sm btn-sm-edit">
                         <i class="fas fa-pen"></i> Edit
                     </a>
                     @if($listing->status === 'active')
@@ -331,7 +331,7 @@
                             <i class="fas fa-eye"></i>
                         </a>
                     @endif
-                    <form method="POST" action="{{ route('dashboard/listings.destroy', $listing) }}"
+                    <form method="POST" action="{{ route('listings.destroy', $listing) }}"
                           onsubmit="return confirm('Delete this listing?');" style="display:contents;">
                         @csrf
                         @method('DELETE')

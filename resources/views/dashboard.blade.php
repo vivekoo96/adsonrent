@@ -295,10 +295,10 @@
 <div class="dash-card" style="margin-bottom: 20px;">
     <div class="dash-card-title">Quick Actions</div>
     <div class="quick-links">
-        <a href="{{ route('dashboard/business-profiles.create') }}" class="quick-link-btn ql-primary">
+        <a href="{{ route('business-profiles.create') }}" class="quick-link-btn ql-primary">
             <i class="fas fa-plus"></i> Create Business Profile
         </a>
-        <a href="{{ route('dashboard/listings.create') }}" class="quick-link-btn ql-outline">
+        <a href="{{ route('listings.create') }}" class="quick-link-btn ql-outline">
             <i class="fas fa-plus"></i> Create Listing
         </a>
         <a href="{{ route('dashboard.membership') }}" class="quick-link-btn ql-success">
@@ -314,13 +314,13 @@
     <div class="dash-card">
         <div class="dash-card-title">
             Recent Listings
-            <a href="{{ route('dashboard/listings.index') }}" style="font-size:.8rem; font-weight:500; color:var(--primary); text-transform:none; letter-spacing:normal;">View All</a>
+            <a href="{{ route('listings.index') }}" style="font-size:.8rem; font-weight:500; color:var(--primary); text-transform:none; letter-spacing:normal;">View All</a>
         </div>
 
         @if($recentListings->isEmpty())
             <div class="empty-state">
                 <i class="fas fa-list-ul"></i>
-                <p>No listings yet. <a href="{{ route('dashboard/listings.create') }}" style="color:var(--primary);">Create your first listing</a>.</p>
+                <p>No listings yet. <a href="{{ route('listings.create') }}" style="color:var(--primary);">Create your first listing</a>.</p>
             </div>
         @else
             <table class="listing-table">
@@ -335,7 +335,7 @@
                     @foreach($recentListings as $listing)
                     <tr>
                         <td>
-                            <a href="{{ route('dashboard/listings.edit', $listing) }}" style="color:var(--dark); font-weight:500; font-size:.85rem;">
+                            <a href="{{ route('listings.edit', $listing) }}" style="color:var(--dark); font-weight:500; font-size:.85rem;">
                                 {{ Str::limit($listing->title, 36) }}
                             </a>
                             <div style="font-size:.75rem; color:var(--gray);">{{ optional($listing->businessProfile)->business_name ?? '—' }}</div>

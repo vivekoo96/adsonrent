@@ -3,6 +3,11 @@
 @section('title', 'Listing: ' . $listing->title)
 
 @section('content')
+@php
+    $imgs = is_array($listing->images) ? $listing->images : (json_decode($listing->images, true) ?? []);
+    $tags = is_array($listing->tags) ? $listing->tags : (json_decode($listing->tags, true) ?? []);
+    $contactMethods = is_array($listing->contact_methods) ? $listing->contact_methods : (json_decode($listing->contact_methods, true) ?? []);
+@endphp
 <div class="content-header">
     <div>
         <div style="font-size:.875rem;color:#64748b;margin-bottom:.375rem;">
@@ -147,11 +152,11 @@
                 @endif
 
                 {{-- Tags --}}
-                @if($listing->tags && count($listing->tags) > 0)
+                @if(count($tags) > 0)
                 <div style="margin-top:1.25rem;">
                     <div class="detail-label">Tags</div>
                     <div style="display:flex;gap:.375rem;flex-wrap:wrap;margin-top:.5rem;">
-                        @foreach($listing->tags as $tag)
+                        @foreach($tags as $tag)
                             <span style="background:#f1f5f9;color:#475569;padding:.2rem .6rem;border-radius:9999px;font-size:.8125rem;">{{ $tag }}</span>
                         @endforeach
                     </div>
@@ -161,14 +166,14 @@
         </div>
 
         {{-- Images --}}
-        @if($listing->images && count($listing->images) > 0)
+        @if(count($imgs) > 0)
         <div class="card" style="margin-bottom:1.5rem;">
             <div class="card-header">
-                <div style="font-weight:700;color:#1e293b;"><i class="fas fa-images" style="color:#8b5cf6;margin-right:.5rem;"></i>Images ({{ count($listing->images) }})</div>
+                <div style="font-weight:700;color:#1e293b;"><i class="fas fa-images" style="color:#8b5cf6;margin-right:.5rem;"></i>Images ({{ count($imgs) }})</div>
             </div>
             <div class="card-body">
                 <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:.75rem;">
-                    @foreach($listing->images as $image)
+                    @foreach($imgs as $image)
                         <div style="border-radius:8px;overflow:hidden;border:1px solid #e2e8f0;aspect-ratio:1;background:#f8fafc;">
                             <img src="{{ asset('storage/' . $image) }}" alt="Listing image"
                                 style="width:100%;height:100%;object-fit:cover;"
@@ -269,11 +274,11 @@
                     <div class="detail-label">Slug</div>
                     <div class="detail-value" style="font-family:monospace;font-size:.8125rem;word-break:break-all;">{{ $listing->slug }}</div>
                 </div>
-                @if($listing->contact_methods && count($listing->contact_methods) > 0)
+                @if(count($contactMethods) > 0)
                 <div class="detail-item">
                     <div class="detail-label">Contact Methods</div>
                     <div style="display:flex;gap:.375rem;flex-wrap:wrap;margin-top:.375rem;">
-                        @foreach($listing->contact_methods as $method)
+                        @foreach($contactMethods as $method)
                             <span class="badge badge-info">{{ $method }}</span>
                         @endforeach
                     </div>

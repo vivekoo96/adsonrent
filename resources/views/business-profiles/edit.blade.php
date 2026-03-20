@@ -315,12 +315,12 @@
         <h1>Edit Business Profile</h1>
         <p>Update your business information for {{ $businessProfile->business_name }}</p>
     </div>
-    <a href="{{ route('dashboard/business-profiles.index') }}" style="font-size:.875rem; color:var(--gray); display:flex; align-items:center; gap:6px;">
+    <a href="{{ route('business-profiles.index') }}" style="font-size:.875rem; color:var(--gray); display:flex; align-items:center; gap:6px;">
         <i class="fas fa-arrow-left"></i> Back to Profiles
     </a>
 </div>
 
-<form method="POST" action="{{ route('dashboard/business-profiles.update', $businessProfile) }}" enctype="multipart/form-data">
+<form method="POST" action="{{ route('business-profiles.update', $businessProfile) }}" enctype="multipart/form-data">
 @csrf
 @method('PUT')
 
@@ -511,7 +511,7 @@
             <button type="submit" class="btn-submit">
                 <i class="fas fa-save"></i> Save Changes
             </button>
-            <a href="{{ route('dashboard/business-profiles.index') }}" class="btn-cancel">
+            <a href="{{ route('business-profiles.index') }}" class="btn-cancel">
                 <i class="fas fa-times"></i> Cancel
             </a>
         </div>

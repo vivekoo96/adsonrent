@@ -10,9 +10,9 @@
     @endpush
 
     @push('meta')
-        {!! $localBusinessSchema ?? '' !!}
-        {!! $faqSchema ?? '' !!}
-        {!! $breadcrumbSchema ?? '' !!}
+        @if(!empty($localBusinessSchema))<script type="application/ld+json">{!! json_encode($localBusinessSchema, JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES) !!}</script>@endif
+        @if(!empty($faqSchema))<script type="application/ld+json">{!! json_encode($faqSchema, JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES) !!}</script>@endif
+        @if(!empty($breadcrumbSchema))<script type="application/ld+json">{!! json_encode($breadcrumbSchema, JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES) !!}</script>@endif
     @endpush
 
     @push('styles')
@@ -624,7 +624,7 @@
                     <div class="profile-categories">
                         @foreach($business->categories as $cat)
                             <a href="{{ route('category.show', $cat->slug) }}" class="cat-badge">
-                                @if($cat->icon)<i class="{{ $cat->icon }}"></i>@endif
+                                @if($cat->icon)<i class="{{ str_starts_with($cat->icon, 'fa') ? $cat->icon : 'fas fa-'.$cat->icon }}"></i>@endif
                                 {{ $cat->name }}
                             </a>
                         @endforeach

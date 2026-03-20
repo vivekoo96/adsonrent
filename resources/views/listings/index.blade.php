@@ -239,7 +239,7 @@
         <p>Manage your product and service listings.</p>
     </div>
     @if($canCreateMore)
-        <a href="{{ route('dashboard/listings.create') }}" class="btn-primary">
+        <a href="{{ route('listings.create') }}" class="btn-primary">
             <i class="fas fa-plus"></i> Create Listing
         </a>
     @endif
@@ -273,7 +273,7 @@
             <h2>No Listings Yet</h2>
             <p>Create your first listing to start attracting buyers and clients.</p>
             @if($canCreateMore)
-                <a href="{{ route('dashboard/listings.create') }}" class="btn-primary" style="margin:0 auto;">
+                <a href="{{ route('listings.create') }}" class="btn-primary" style="margin:0 auto;">
                     <i class="fas fa-plus"></i> Create Listing
                 </a>
             @else
@@ -353,7 +353,7 @@
                         <td class="hide-mobile" style="color:var(--gray); font-size:.8rem;">{{ $listing->created_at->format('d M Y') }}</td>
                         <td>
                             <div class="action-btns">
-                                <a href="{{ route('dashboard/listings.edit', $listing) }}" class="btn-action btn-action-edit">
+                                <a href="{{ route('listings.edit', $listing) }}" class="btn-action btn-action-edit">
                                     <i class="fas fa-pen"></i> Edit
                                 </a>
                                 @if($listing->status === 'active')
@@ -361,7 +361,7 @@
                                         <i class="fas fa-eye"></i>
                                     </a>
                                 @endif
-                                <form method="POST" action="{{ route('dashboard/listings.destroy', $listing) }}"
+                                <form method="POST" action="{{ route('listings.destroy', $listing) }}"
                                       onsubmit="return confirm('Delete this listing permanently?');" style="display:contents;">
                                     @csrf
                                     @method('DELETE')

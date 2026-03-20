@@ -195,7 +195,7 @@
         <h1>My Business Profiles</h1>
         <p>{{ $profiles->count() }} {{ Str::plural('profile', $profiles->count()) }} registered</p>
     </div>
-    <a href="{{ route('dashboard/business-profiles.create') }}" class="btn-primary">
+    <a href="{{ route('business-profiles.create') }}" class="btn-primary">
         <i class="fas fa-plus"></i> Add Profile
     </a>
 </div>
@@ -215,7 +215,7 @@
         <div class="empty-icon"><i class="fas fa-building"></i></div>
         <h2>No Business Profiles Yet</h2>
         <p>Get started by creating your first business profile. It will be reviewed and approved within 24–48 hours.</p>
-        <a href="{{ route('dashboard/business-profiles.create') }}" class="btn-primary">
+        <a href="{{ route('business-profiles.create') }}" class="btn-primary">
             <i class="fas fa-plus"></i> Create Business Profile
         </a>
     </div>
@@ -258,7 +258,7 @@
                 </div>
 
                 <div class="profile-actions">
-                    <a href="{{ route('dashboard/business-profiles.edit', $profile) }}" class="btn-sm btn-sm-edit">
+                    <a href="{{ route('business-profiles.edit', $profile) }}" class="btn-sm btn-sm-edit">
                         <i class="fas fa-pen"></i> Edit
                     </a>
                     @if($profile->status === 'active')
@@ -266,7 +266,7 @@
                             <i class="fas fa-eye"></i> View
                         </a>
                     @endif
-                    <form method="POST" action="{{ route('dashboard/business-profiles.destroy', $profile) }}"
+                    <form method="POST" action="{{ route('business-profiles.destroy', $profile) }}"
                           onsubmit="return confirm('Delete {{ addslashes($profile->business_name) }}?');"
                           style="display:contents;">
                         @csrf

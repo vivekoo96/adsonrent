@@ -228,7 +228,7 @@
         <div class="stat-mini-icon"><i class="fas fa-rectangle-ad"></i></div>
         <div>
             <div class="stat-mini-label">Total Ads</div>
-            <div class="stat-mini-value">{{ isset($ads) ? $ads->total() : '—' }}</div>
+            <div class="stat-mini-value">{{ isset($ads) ? $ads->count() : '—' }}</div>
         </div>
     </div>
     <div class="stat-mini">

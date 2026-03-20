@@ -284,12 +284,12 @@
         <h1>Create Listing</h1>
         <p>Add a new product or service listing to Adsonrent.</p>
     </div>
-    <a href="{{ route('dashboard/listings.index') }}" style="font-size:.875rem; color:var(--gray); display:flex; align-items:center; gap:6px;">
+    <a href="{{ route('listings.index') }}" style="font-size:.875rem; color:var(--gray); display:flex; align-items:center; gap:6px;">
         <i class="fas fa-arrow-left"></i> Back to Listings
     </a>
 </div>
 
-<form method="POST" action="{{ route('dashboard/listings.store') }}" enctype="multipart/form-data">
+<form method="POST" action="{{ route('listings.store') }}" enctype="multipart/form-data">
 @csrf
 
 <div class="form-layout">
@@ -490,7 +490,7 @@
             <button type="submit" class="btn-submit">
                 <i class="fas fa-paper-plane"></i> Submit for Approval
             </button>
-            <a href="{{ route('dashboard/listings.index') }}" class="btn-cancel">
+            <a href="{{ route('listings.index') }}" class="btn-cancel">
                 <i class="fas fa-times"></i> Cancel
             </a>
         </div>

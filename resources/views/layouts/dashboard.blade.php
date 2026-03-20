@@ -446,16 +446,16 @@
 
             <div class="db-nav-section">
                 <div class="db-nav-label">My Business</div>
-                <a href="{{ route('dashboard/business-profiles.index') }}"
-                   class="db-nav-link {{ request()->routeIs('dashboard/business-profiles*') ? 'active' : '' }}">
+                <a href="{{ route('business-profiles.index') }}"
+                   class="db-nav-link {{ request()->routeIs('business-profiles*') ? 'active' : '' }}">
                     <i class="fas fa-building"></i> Business Profiles
                 </a>
-                <a href="{{ route('dashboard/listings.index') }}"
-                   class="db-nav-link {{ request()->routeIs('dashboard/listings*') ? 'active' : '' }}">
+                <a href="{{ route('listings.index') }}"
+                   class="db-nav-link {{ request()->routeIs('listings*') ? 'active' : '' }}">
                     <i class="fas fa-list-ul"></i> My Listings
                 </a>
-                <a href="{{ route('dashboard/ads.index') }}"
-                   class="db-nav-link {{ request()->routeIs('dashboard/ads*') ? 'active' : '' }}">
+                <a href="{{ route('ads.index') }}"
+                   class="db-nav-link {{ request()->routeIs('ads*') ? 'active' : '' }}">
                     <i class="fas fa-rectangle-ad"></i> My Ads
                 </a>
             </div>
@@ -531,7 +531,7 @@
                         <i class="fas fa-bell"></i>
                     </a>
                     @php
-                        $unreadCount = auth()->user()->notifications()->where('is_read', false)->count();
+                        $unreadCount = auth()->user()->notifications()->whereNull('read_at')->count();
                     @endphp
                     @if($unreadCount > 0)
                         <span class="db-badge-dot"></span>

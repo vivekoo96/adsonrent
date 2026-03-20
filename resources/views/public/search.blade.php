@@ -714,8 +714,9 @@
                         @foreach($results as $listing)
                         <a href="{{ route('public.listing.show', $listing->slug) }}" class="listing-card">
                             <div class="listing-card-img">
-                                @if($listing->images && count($listing->images) > 0)
-                                    <img src="{{ asset('storage/' . $listing->images[0]) }}" alt="{{ $listing->title }}" loading="lazy">
+                                @php $sImgs = is_array($listing->images) ? $listing->images : (json_decode($listing->images, true) ?? []); @endphp
+                                @if(count($sImgs) > 0)
+                                    <img src="{{ asset('storage/' . $sImgs[0]) }}" alt="{{ $listing->title }}" loading="lazy">
                                 @else
                                     <div class="listing-card-img-placeholder">
                                         <i class="fas fa-image"></i>

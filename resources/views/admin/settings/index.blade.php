@@ -3,177 +3,180 @@
 @section('title', 'Site Settings')
 
 @section('content')
-<div class="container-fluid px-4">
 
-    <div class="d-flex align-items-center justify-content-between mb-4">
-        <div>
-            <h1 class="h3 mb-0 text-gray-800">Site Settings</h1>
-            <p class="text-muted small mb-0">Configure Adsonrent platform settings</p>
-        </div>
+<div class="content-header">
+    <div>
+        <div class="content-title">Site Settings</div>
+        <div class="content-subtitle">Configure Adsonrent platform settings</div>
+    </div>
+</div>
+
+@php
+    $tabIcons = [
+        'general'  => 'cog',
+        'payment'  => 'credit-card',
+        'security' => 'shield-alt',
+        'features' => 'toggle-on',
+    ];
+    $tabLabels = [
+        'general'  => 'General',
+        'payment'  => 'Payment',
+        'security' => 'Security',
+        'features' => 'Features',
+    ];
+    $tabKeys = array_keys($groupedSettings);
+    $firstTab = $tabKeys[0] ?? null;
+@endphp
+
+<form action="{{ route('admin.settings.store') }}" method="POST">
+    @csrf
+
+    {{-- Tab Navigation --}}
+    <div style="display:flex; gap:0; border-bottom:2px solid #e2e8f0; margin-bottom:0;">
+        @foreach($groupedSettings as $group => $keys)
+            <button type="button"
+                    class="settings-tab-btn"
+                    data-tab="{{ $group }}"
+                    onclick="switchSettingsTab('{{ $group }}')"
+                    style="display:inline-flex;align-items:center;gap:.375rem;padding:.625rem 1.25rem;background:{{ $loop->first ? '#f8fafc' : 'none' }};border:none;border-bottom:2px solid {{ $loop->first ? '#3b82f6' : 'transparent' }};margin-bottom:-2px;font-size:.875rem;font-weight:600;color:{{ $loop->first ? '#3b82f6' : '#64748b' }};cursor:pointer;font-family:inherit;transition:all .15s;">
+                <i class="fas fa-{{ $tabIcons[$group] ?? 'circle' }}"></i>
+                {{ $tabLabels[$group] ?? ucfirst($group) }}
+            </button>
+        @endforeach
     </div>
 
-    @if(session('success'))
-        <div class="alert alert-success alert-dismissible fade show" role="alert">
-            <i class="fas fa-check-circle me-2"></i>{{ session('success') }}
-            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-        </div>
-    @endif
+    {{-- Tab Panes --}}
+    @foreach($groupedSettings as $group => $keys)
+        <div class="settings-tab-pane" data-pane="{{ $group }}" style="display:{{ $loop->first ? 'block' : 'none' }};">
+            <div class="card" style="border-top-left-radius:0;border-top-right-radius:0;border-top:none;">
+                <div class="card-body">
+                    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.25rem;">
+                        @foreach($keys as $key)
+                            @php
+                                $setting = $settings[$key] ?? null;
+                                $value   = $setting ? $setting->value : '';
+                                $type    = $setting ? ($setting->type ?? 'text') : 'text';
+                                $label   = ucwords(str_replace('_', ' ', $key));
+                            @endphp
 
-    @if(session('error'))
-        <div class="alert alert-danger alert-dismissible fade show" role="alert">
-            {{ session('error') }}
-            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-        </div>
-    @endif
+                            <div class="form-group">
+                                <label for="setting_{{ $key }}" class="form-label">{{ $label }}</label>
 
-    <form action="{{ route('admin.settings.store') }}" method="POST">
-        @csrf
-
-        {{-- Tab Navigation --}}
-        <ul class="nav nav-tabs mb-0" id="settingsTabs" role="tablist">
-            @php
-                $tabIcons = [
-                    'general'  => 'cog',
-                    'payment'  => 'credit-card',
-                    'security' => 'shield-alt',
-                    'features' => 'toggle-on',
-                ];
-                $tabLabels = [
-                    'general'  => 'General',
-                    'payment'  => 'Payment',
-                    'security' => 'Security',
-                    'features' => 'Features',
-                ];
-                $firstTab = true;
-            @endphp
-            @foreach($groupedSettings as $group => $keys)
-                <li class="nav-item" role="presentation">
-                    <button class="nav-link {{ $firstTab ? 'active' : '' }}"
-                            id="tab-{{ $group }}"
-                            data-bs-toggle="tab"
-                            data-bs-target="#pane-{{ $group }}"
-                            type="button" role="tab">
-                        <i class="fas fa-{{ $tabIcons[$group] ?? 'circle' }} me-1"></i>
-                        {{ $tabLabels[$group] ?? ucfirst($group) }}
-                    </button>
-                </li>
-                @php $firstTab = false; @endphp
-            @endforeach
-        </ul>
-
-        <div class="tab-content">
-            @php $firstTab = true; @endphp
-            @foreach($groupedSettings as $group => $keys)
-                <div class="tab-pane fade {{ $firstTab ? 'show active' : '' }}"
-                     id="pane-{{ $group }}"
-                     role="tabpanel">
-
-                    <div class="card shadow-sm border-top-0 rounded-0 rounded-bottom">
-                        <div class="card-body">
-                            <div class="row g-3">
-                                @foreach($keys as $key)
-                                    @php
-                                        $setting = $settings[$key] ?? null;
-                                        $value   = $setting ? $setting->value : '';
-                                        $type    = $setting ? ($setting->type ?? 'text') : 'text';
-                                        $label   = ucwords(str_replace('_', ' ', $key));
-                                    @endphp
-
-                                    <div class="col-md-6">
-                                        <label for="setting_{{ $key }}" class="form-label fw-semibold">
-                                            {{ $label }}
-                                        </label>
-
-                                        @if($type === 'color')
-                                            <div class="input-group">
-                                                <input type="color"
-                                                       name="settings[{{ $key }}]"
-                                                       id="setting_{{ $key }}"
-                                                       class="form-control form-control-color"
-                                                       value="{{ $value ?: '#000000' }}"
-                                                       title="Choose {{ $label }}">
-                                                <input type="text"
-                                                       class="form-control font-monospace"
-                                                       id="setting_{{ $key }}_hex"
-                                                       value="{{ $value ?: '#000000' }}"
-                                                       placeholder="#000000"
-                                                       maxlength="7"
-                                                       oninput="document.getElementById('setting_{{ $key }}').value = this.value">
-                                            </div>
-
-                                        @elseif($type === 'textarea')
-                                            <textarea name="settings[{{ $key }}]"
-                                                      id="setting_{{ $key }}"
-                                                      rows="3"
-                                                      class="form-control">{{ $value }}</textarea>
-
-                                        @elseif($type === 'boolean' || $type === 'toggle')
-                                            <div class="form-check form-switch mt-1">
-                                                <input class="form-check-input"
-                                                       type="checkbox"
-                                                       name="settings[{{ $key }}]"
-                                                       id="setting_{{ $key }}"
-                                                       value="1"
-                                                       {{ $value ? 'checked' : '' }}>
-                                                <label class="form-check-label" for="setting_{{ $key }}">
-                                                    {{ $value ? 'Enabled' : 'Disabled' }}
-                                                </label>
-                                            </div>
-
-                                        @elseif(str_contains($key, 'secret') || str_contains($key, 'password'))
-                                            <input type="password"
-                                                   name="settings[{{ $key }}]"
-                                                   id="setting_{{ $key }}"
-                                                   class="form-control font-monospace"
-                                                   value="{{ $value }}"
-                                                   autocomplete="off">
-                                            <div class="form-text text-warning">
-                                                <i class="fas fa-exclamation-triangle me-1"></i>
-                                                Keep this value confidential.
-                                            </div>
-
-                                        @else
-                                            <input type="text"
-                                                   name="settings[{{ $key }}]"
-                                                   id="setting_{{ $key }}"
-                                                   class="form-control"
-                                                   value="{{ $value }}"
-                                                   placeholder="Enter {{ strtolower($label) }}">
-                                        @endif
-
-                                        @error("settings.{$key}")
-                                            <div class="text-danger small mt-1">{{ $message }}</div>
-                                        @enderror
+                                @if($type === 'color')
+                                    <div style="display:flex;gap:.5rem;align-items:center;">
+                                        <input type="color"
+                                               name="settings[{{ $key }}]"
+                                               id="setting_{{ $key }}"
+                                               class="form-control"
+                                               style="width:52px;padding:.25rem;cursor:pointer;"
+                                               value="{{ $value ?: '#000000' }}"
+                                               title="Choose {{ $label }}">
+                                        <input type="text"
+                                               class="form-control"
+                                               id="setting_{{ $key }}_hex"
+                                               style="font-family:monospace;flex:1;"
+                                               value="{{ $value ?: '#000000' }}"
+                                               placeholder="#000000"
+                                               maxlength="7"
+                                               oninput="document.getElementById('setting_{{ $key }}').value = this.value">
                                     </div>
-                                @endforeach
+
+                                @elseif($type === 'textarea')
+                                    <textarea name="settings[{{ $key }}]"
+                                              id="setting_{{ $key }}"
+                                              rows="3"
+                                              class="form-control">{{ $value }}</textarea>
+
+                                @elseif($type === 'boolean' || $type === 'toggle')
+                                    <div style="display:flex;align-items:center;gap:.75rem;margin-top:.25rem;">
+                                        <label style="position:relative;display:inline-block;width:44px;height:24px;flex-shrink:0;">
+                                            <input type="checkbox"
+                                                   name="settings[{{ $key }}]"
+                                                   id="setting_{{ $key }}"
+                                                   value="1"
+                                                   {{ $value ? 'checked' : '' }}
+                                                   style="opacity:0;width:0;height:0;position:absolute;"
+                                                   onchange="this.parentElement.querySelector('span').style.background = this.checked ? '#3b82f6' : '#cbd5e1'; this.parentElement.querySelector('span em').style.left = this.checked ? '22px' : '2px';">
+                                            <span style="position:absolute;inset:0;background:{{ $value ? '#3b82f6' : '#cbd5e1' }};border-radius:9999px;transition:.2s;cursor:pointer;">
+                                                <em style="position:absolute;top:2px;left:{{ $value ? '22px' : '2px' }};width:20px;height:20px;background:white;border-radius:50%;transition:.2s;display:block;"></em>
+                                            </span>
+                                        </label>
+                                        <span style="font-size:.875rem;color:#374151;" id="setting_{{ $key }}_label">
+                                            {{ $value ? 'Enabled' : 'Disabled' }}
+                                        </span>
+                                    </div>
+
+                                @elseif(str_contains($key, 'secret') || str_contains($key, 'password'))
+                                    <input type="password"
+                                           name="settings[{{ $key }}]"
+                                           id="setting_{{ $key }}"
+                                           class="form-control"
+                                           style="font-family:monospace;"
+                                           value="{{ $value }}"
+                                           autocomplete="off">
+                                    <div class="form-hint" style="color:#f59e0b;">
+                                        <i class="fas fa-exclamation-triangle"></i>
+                                        Keep this value confidential.
+                                    </div>
+
+                                @else
+                                    <input type="text"
+                                           name="settings[{{ $key }}]"
+                                           id="setting_{{ $key }}"
+                                           class="form-control"
+                                           value="{{ $value }}"
+                                           placeholder="Enter {{ strtolower($label) }}">
+                                @endif
+
+                                @error("settings.{$key}")
+                                    <div style="color:#ef4444;font-size:.8125rem;margin-top:.25rem;">{{ $message }}</div>
+                                @enderror
                             </div>
-                        </div>
+                        @endforeach
                     </div>
-
                 </div>
-                @php $firstTab = false; @endphp
-            @endforeach
+            </div>
         </div>
+    @endforeach
 
-        <div class="mt-4 d-flex gap-2">
-            <button type="submit" class="btn btn-primary px-5">
-                <i class="fas fa-save me-1"></i> Save Settings
-            </button>
-        </div>
+    <div style="margin-top:1.5rem;">
+        <button type="submit" class="btn btn-primary">
+            <i class="fas fa-save"></i> Save Settings
+        </button>
+    </div>
 
-    </form>
+</form>
 
-</div>
 @endsection
 
 @push('scripts')
 <script>
-    // Sync color picker to hex text input
-    document.querySelectorAll('input[type="color"]').forEach(function (picker) {
-        picker.addEventListener('input', function () {
-            const hexInput = document.getElementById(this.id + '_hex');
-            if (hexInput) hexInput.value = this.value;
-        });
+function switchSettingsTab(group) {
+    document.querySelectorAll('.settings-tab-btn').forEach(function(btn) {
+        var on = btn.getAttribute('data-tab') === group;
+        btn.style.color            = on ? '#3b82f6' : '#64748b';
+        btn.style.borderBottomColor = on ? '#3b82f6' : 'transparent';
+        btn.style.background       = on ? '#f8fafc'  : 'none';
     });
+    document.querySelectorAll('.settings-tab-pane').forEach(function(pane) {
+        pane.style.display = pane.getAttribute('data-pane') === group ? 'block' : 'none';
+    });
+}
+
+// Color picker sync
+document.querySelectorAll('input[type="color"]').forEach(function(picker) {
+    picker.addEventListener('input', function() {
+        var hex = document.getElementById(this.id + '_hex');
+        if (hex) hex.value = this.value;
+    });
+});
+
+// Toggle label sync
+document.querySelectorAll('input[type="checkbox"][id^="setting_"]').forEach(function(cb) {
+    cb.addEventListener('change', function() {
+        var lbl = document.getElementById(this.id + '_label');
+        if (lbl) lbl.textContent = this.checked ? 'Enabled' : 'Disabled';
+    });
+});
 </script>
 @endpush

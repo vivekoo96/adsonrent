@@ -64,10 +64,11 @@ class ListingController extends Controller
 
         // Notify owner
         $listing->user->notifications()->create([
-            'title'   => 'Listing Approved',
-            'message' => "Your listing \"{$listing->title}\" has been approved and is now live.",
-            'type'    => 'success',
-            'data'    => json_encode(['url' => route('public.listing.show', $listing->slug)]),
+            'title'      => 'Listing Approved',
+            'message'    => "Your listing \"{$listing->title}\" has been approved and is now live.",
+            'type'       => 'success',
+            'data'       => json_encode(['url' => route('public.listing.show', $listing->slug)]),
+            'created_at' => now(),
         ]);
 
         return back()->with('success', 'Listing approved successfully.');
@@ -84,10 +85,11 @@ class ListingController extends Controller
 
         // Notify owner
         $listing->user->notifications()->create([
-            'title'   => 'Listing Rejected',
-            'message' => "Your listing \"{$listing->title}\" was not approved. Reason: {$reason}",
-            'type'    => 'error',
-            'data'    => json_encode(['url' => route('listings.edit', $listing)]),
+            'title'      => 'Listing Rejected',
+            'message'    => "Your listing \"{$listing->title}\" was not approved. Reason: {$reason}",
+            'type'       => 'error',
+            'data'       => json_encode(['url' => route('listings.edit', $listing)]),
+            'created_at' => now(),
         ]);
 
         return back()->with('success', 'Listing rejected.');

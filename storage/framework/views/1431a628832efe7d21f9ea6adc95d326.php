@@ -1,276 +1,384 @@
 <?php $__env->startSection('title', 'My Listings'); ?>
 
 <?php $__env->startSection('content'); ?>
-    <?php $__env->startPush('styles'); ?>
-    <style>
-        .listings-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 2rem;
-        }
-        
-        .listings-table {
-            background: white;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-        }
-        
-        table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-        
-        thead {
-            background: var(--color-light-gray);
-        }
-        
-        th {
-            padding: 1rem;
-            text-align: left;
-            font-weight: 600;
-            color: var(--color-dark);
-        }
-        
-        td {
-            padding: 1rem;
-            border-top: 1px solid var(--color-light-gray);
-        }
-        
-        tbody tr:hover {
-            background: #f9fafb;
-        }
-        
-        .listing-title {
-            font-weight: 600;
-            color: var(--color-dark);
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
-        
-        .listing-thumbnail {
-            width: 60px;
-            height: 60px;
-            border-radius: 8px;
-            object-fit: cover;
-        }
-        
-        .listing-status {
-            display: inline-block;
-            padding: 0.25rem 0.75rem;
-            border-radius: 12px;
-            font-size: 0.75rem;
-            font-weight: 500;
-        }
-        
-        .status-active {
-            background: #d1fae5;
-            color: #065f46;
-        }
-        
-        .status-pending {
-            background: #fef3c7;
-            color: #92400e;
-        }
-        
-        .status-expired {
-            background: #fee2e2;
-            color: #991b1b;
-        }
-        
-        .listing-actions {
-            display: flex;
-            gap: 0.5rem;
-        }
-        
-        .btn-sm {
-            padding: 0.5rem 1rem;
-            font-size: 0.875rem;
-        }
-        
-        .btn-danger {
-            background: var(--color-danger);
-            color: white;
-        }
-        
-        .btn-danger:hover {
-            background: #dc2626;
-        }
-        
-        .empty-state {
-            text-align: center;
-            padding: 4rem 2rem;
-            background: white;
-            border-radius: 12px;
-        }
-        
-        .empty-state i {
-            font-size: 4rem;
-            color: var(--color-gray);
-            margin-bottom: 1rem;
-        }
-        
-        .membership-notice {
-            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
-            color: white;
-            padding: 1.5rem;
-            border-radius: 12px;
-            margin-bottom: 1.5rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        
-        .expiry-badge {
-            font-size: 0.75rem;
-            color: var(--color-gray);
-        }
-    </style>
-    <?php $__env->stopPush(); ?>
-    
-    <div class="listings-header">
-        <div>
-            <h2 style="font-size: 1.5rem; font-weight: 600; margin-bottom: 0.5rem;">My Listings</h2>
-            <p style="color: var(--color-gray);">Manage your product and service listings</p>
-        </div>
-        <?php if($canCreateMore): ?>
-            <a href="<?php echo e(route('listings.create')); ?>" class="btn btn-gradient">
-                <i class="fas fa-plus"></i> Create New Listing
-            </a>
-        <?php endif; ?>
-    </div>
-    
-    <?php if(session('success')): ?>
-    <div style="background: #d1fae5; color: #065f46; padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem;">
-        <i class="fas fa-check-circle"></i> <?php echo e(session('success')); ?>
 
-    </div>
-    <?php endif; ?>
-    
-    <?php if(session('error')): ?>
-    <div style="background: #fee2e2; color: #991b1b; padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem;">
-        <i class="fas fa-exclamation-circle"></i> <?php echo e(session('error')); ?>
+<style>
+    .page-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 24px;
+    }
 
+    .page-header h1 { font-size: 1.4rem; font-weight: 700; color: var(--dark); }
+    .page-header p  { font-size: .875rem; color: var(--gray); margin-top: 2px; }
+
+    .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 20px;
+        background: var(--gradient);
+        color: #fff;
+        border: none;
+        border-radius: var(--radius-md);
+        font-size: .875rem;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        transition: opacity var(--transition), transform var(--transition);
+        white-space: nowrap;
+    }
+
+    .btn-primary:hover { opacity: .9; transform: translateY(-1px); }
+
+    /* Upgrade banner */
+    .upgrade-banner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 16px 20px;
+        background: linear-gradient(135deg, #fffbeb, #fef3c7);
+        border: 1px solid #fde68a;
+        border-radius: var(--radius-md);
+        font-size: .875rem;
+        color: #92400e;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+    }
+
+    .upgrade-banner-left { display: flex; align-items: center; gap: 12px; }
+    .upgrade-banner i { font-size: 1.2rem; }
+
+    .btn-upgrade {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 16px;
+        background: #f59e0b;
+        color: #fff;
+        border: none;
+        border-radius: var(--radius-md);
+        font-size: .8rem;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: opacity var(--transition);
+    }
+
+    .btn-upgrade:hover { opacity: .9; }
+
+    /* Table card */
+    .table-card {
+        background: #fff;
+        border: 1px solid var(--gray-200);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-sm);
+        overflow: hidden;
+    }
+
+    .table-card-header {
+        padding: 16px 20px;
+        border-bottom: 1px solid var(--gray-100);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .table-card-header h2 { font-size: .9rem; font-weight: 600; color: var(--dark); }
+    .table-count { font-size: .8rem; color: var(--gray); }
+
+    .data-table { width: 100%; border-collapse: collapse; }
+
+    .data-table th {
+        text-align: left;
+        font-size: .75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: .05em;
+        color: var(--gray-400);
+        padding: 12px 16px;
+        background: var(--gray-100);
+        border-bottom: 1px solid var(--gray-200);
+        white-space: nowrap;
+    }
+
+    .data-table td {
+        padding: 14px 16px;
+        font-size: .875rem;
+        border-bottom: 1px solid var(--gray-100);
+        vertical-align: middle;
+    }
+
+    .data-table tr:last-child td { border-bottom: none; }
+    .data-table tr:hover td { background: var(--gray-100); }
+
+    /* Listing thumb */
+    .listing-thumb {
+        width: 44px;
+        height: 44px;
+        border-radius: var(--radius-md);
+        object-fit: cover;
+        border: 1px solid var(--gray-200);
+        flex-shrink: 0;
+    }
+
+    .listing-thumb-placeholder {
+        width: 44px;
+        height: 44px;
+        border-radius: var(--radius-md);
+        background: var(--primary-50);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--primary);
+        font-size: .9rem;
+        flex-shrink: 0;
+    }
+
+    .listing-title-cell { display: flex; align-items: center; gap: 12px; }
+
+    .listing-name {
+        font-weight: 600;
+        color: var(--dark);
+        font-size: .875rem;
+        line-height: 1.3;
+    }
+
+    .listing-business {
+        font-size: .75rem;
+        color: var(--gray);
+        margin-top: 2px;
+    }
+
+    /* Badges */
+    .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 3px 10px;
+        border-radius: 99px;
+        font-size: .73rem;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .badge-active    { background: #ecfdf5; color: #065f46; }
+    .badge-pending   { background: #fffbeb; color: #92400e; }
+    .badge-draft     { background: var(--gray-100); color: var(--gray); }
+    .badge-rejected  { background: #fef2f2; color: #991b1b; }
+    .badge-expired   { background: #f5f3ff; color: #5b21b6; }
+    .badge-service   { background: #eff6ff; color: var(--primary); }
+    .badge-product   { background: #ecfdf5; color: #065f46; }
+    .badge-featured  { background: #fffbeb; color: #92400e; }
+
+    /* Actions */
+    .action-btns { display: flex; gap: 6px; align-items: center; }
+
+    .btn-action {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 6px 12px;
+        border-radius: var(--radius-md);
+        font-size: .78rem;
+        font-weight: 600;
+        border: 1.5px solid var(--gray-200);
+        background: #fff;
+        color: var(--dark-600);
+        cursor: pointer;
+        text-decoration: none;
+        transition: background var(--transition), border-color var(--transition), color var(--transition);
+        white-space: nowrap;
+    }
+
+    .btn-action:hover     { background: var(--gray-100); }
+    .btn-action-edit:hover{ background: var(--primary-50); border-color: var(--primary); color: var(--primary); }
+    .btn-action-view:hover{ background: #ecfdf5; border-color: var(--success); color: var(--success); }
+    .btn-action-del:hover { background: #fef2f2; border-color: var(--danger); color: var(--danger); }
+
+    /* Empty state */
+    .empty-state {
+        padding: 56px 32px;
+        text-align: center;
+    }
+
+    .empty-icon {
+        width: 72px;
+        height: 72px;
+        border-radius: 50%;
+        background: var(--primary-50);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.75rem;
+        color: var(--primary);
+        margin: 0 auto 20px;
+    }
+
+    .empty-state h2 { font-size: 1.1rem; font-weight: 700; color: var(--dark); margin-bottom: 8px; }
+    .empty-state p  { font-size: .875rem; color: var(--gray); margin-bottom: 20px; }
+
+    @media (max-width: 768px) {
+        .data-table .hide-mobile { display: none; }
+        .data-table td, .data-table th { padding: 10px 12px; }
+    }
+</style>
+
+<div class="page-header">
+    <div>
+        <h1>My Listings</h1>
+        <p>Manage your product and service listings.</p>
     </div>
+    <?php if($canCreateMore): ?>
+        <a href="<?php echo e(route('listings.create')); ?>" class="btn-primary">
+            <i class="fas fa-plus"></i> Create Listing
+        </a>
     <?php endif; ?>
-    
-    <?php if(auth()->user()->isFreeMember() && !$canCreateMore): ?>
-    <div class="membership-notice">
-        <div>
-            <h3 style="font-size: 1.125rem; font-weight: 600; margin-bottom: 0.5rem;">
-                <i class="fas fa-star"></i> Upgrade to Create More Listings
-            </h3>
-            <p style="opacity: 0.9;">Free members can only have 1 active listing. Upgrade to Premium for unlimited listings!</p>
+</div>
+
+
+<?php if(!$canCreateMore): ?>
+    <div class="upgrade-banner">
+        <div class="upgrade-banner-left">
+            <i class="fas fa-crown"></i>
+            <div>
+                <strong>Listing Limit Reached</strong><br>
+                <span>Free members can have 1 active listing. Upgrade your plan to add more.</span>
+            </div>
         </div>
-        <a href="#" class="btn" style="background: white; color: var(--color-primary);">
-            Upgrade Now
+        <a href="<?php echo e(route('dashboard.membership')); ?>" class="btn-upgrade">
+            <i class="fas fa-crown"></i> Upgrade Plan
         </a>
     </div>
-    <?php endif; ?>
-    
-    <?php if($listings->count() > 0): ?>
-    <div class="listings-table">
-        <table>
-            <thead>
-                <tr>
-                    <th>Listing</th>
-                    <th>Business Profile</th>
-                    <th>Price</th>
-                    <th>Status</th>
-                    <th>Expires</th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
-            <tbody>
-                <?php $__currentLoopData = $listings; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $listing): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-                <tr>
-                    <td>
-                        <div class="listing-title">
-                            <?php
-                                $images = json_decode($listing->images, true) ?? [];
-                                $firstImage = $images[0] ?? null;
-                            ?>
-                            <?php if($firstImage): ?>
-                                <img src="<?php echo e(asset('storage/' . $firstImage)); ?>" alt="<?php echo e($listing->title); ?>" class="listing-thumbnail">
-                            <?php else: ?>
-                                <div class="listing-thumbnail" style="background: var(--color-light-gray); display: flex; align-items: center; justify-content: center;">
-                                    <i class="fas fa-image" style="color: var(--color-gray);"></i>
-                                </div>
-                            <?php endif; ?>
-                            <div>
-                                <div><?php echo e($listing->title); ?></div>
-                                <small style="color: var(--color-gray);"><?php echo e(Str::limit($listing->description, 50)); ?></small>
-                            </div>
-                        </div>
-                    </td>
-                    <td><?php echo e($listing->businessProfile->business_name); ?></td>
-                    <td>
-                        <?php if($listing->price): ?>
-                            $<?php echo e(number_format($listing->price, 2)); ?>
+<?php endif; ?>
 
-                        <?php else: ?>
-                            <span style="color: var(--color-gray);">Not specified</span>
-                        <?php endif; ?>
-                    </td>
-                    <td>
-                        <span class="listing-status status-<?php echo e($listing->status); ?>">
-                            <?php if($listing->status === 'active'): ?>
-                                <i class="fas fa-check-circle"></i> Active
-                            <?php elseif($listing->status === 'pending'): ?>
-                                <i class="fas fa-clock"></i> Pending
-                            <?php else: ?>
-                                <i class="fas fa-times-circle"></i> Expired
-                            <?php endif; ?>
-                        </span>
-                    </td>
-                    <td>
-                        <?php if($listing->expires_at): ?>
-                            <span class="expiry-badge">
-                                <?php echo e($listing->expires_at->diffForHumans()); ?>
+<div class="table-card">
+    <div class="table-card-header">
+        <h2>All Listings</h2>
+        <span class="table-count"><?php echo e($listings->count()); ?> total</span>
+    </div>
+
+    <?php if($listings->isEmpty()): ?>
+        <div class="empty-state">
+            <div class="empty-icon"><i class="fas fa-list-ul"></i></div>
+            <h2>No Listings Yet</h2>
+            <p>Create your first listing to start attracting buyers and clients.</p>
+            <?php if($canCreateMore): ?>
+                <a href="<?php echo e(route('listings.create')); ?>" class="btn-primary" style="margin:0 auto;">
+                    <i class="fas fa-plus"></i> Create Listing
+                </a>
+            <?php else: ?>
+                <a href="<?php echo e(route('dashboard.membership')); ?>" class="btn-primary" style="margin:0 auto; background:var(--warning);">
+                    <i class="fas fa-crown"></i> Upgrade to Add Listings
+                </a>
+            <?php endif; ?>
+        </div>
+    <?php else: ?>
+        <div style="overflow-x:auto;">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Listing</th>
+                        <th class="hide-mobile">Type</th>
+                        <th>Status</th>
+                        <th class="hide-mobile">Price</th>
+                        <th class="hide-mobile">Views</th>
+                        <th class="hide-mobile">Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php $__currentLoopData = $listings; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $listing): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                    <tr>
+                        <td>
+                            <div class="listing-title-cell">
+                                <?php
+                                    $images = is_array($listing->images) ? $listing->images : (json_decode($listing->images, true) ?? []);
+                                    $thumb = count($images) > 0 ? $images[0] : null;
+                                ?>
+                                <?php if($thumb): ?>
+                                    <img src="<?php echo e(Storage::url($thumb)); ?>" alt="" class="listing-thumb">
+                                <?php else: ?>
+                                    <div class="listing-thumb-placeholder">
+                                        <i class="fas fa-<?php echo e($listing->type === 'product' ? 'box' : 'briefcase'); ?>"></i>
+                                    </div>
+                                <?php endif; ?>
+                                <div>
+                                    <div class="listing-name"><?php echo e(Str::limit($listing->title, 40)); ?></div>
+                                    <div class="listing-business"><?php echo e(optional($listing->businessProfile)->business_name ?? '—'); ?></div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="hide-mobile">
+                            <span class="badge <?php echo e($listing->type === 'product' ? 'badge-product' : 'badge-service'); ?>">
+                                <?php echo e(ucfirst($listing->type)); ?>
 
                             </span>
-                        <?php else: ?>
-                            <span style="color: var(--color-gray);">Never</span>
-                        <?php endif; ?>
-                    </td>
-                    <td>
-                        <div class="listing-actions">
-                            <a href="<?php echo e(route('listings.edit', $listing)); ?>" class="btn btn-primary btn-sm">
-                                <i class="fas fa-edit"></i> Edit
-                            </a>
-                            <form action="<?php echo e(route('listings.destroy', $listing)); ?>" method="POST" style="display: inline;" 
-                                  onsubmit="return confirm('Are you sure you want to delete this listing?');">
-                                <?php echo csrf_field(); ?>
-                                <?php echo method_field('DELETE'); ?>
-                                <button type="submit" class="btn btn-danger btn-sm">
-                                    <i class="fas fa-trash"></i> Delete
-                                </button>
-                            </form>
-                        </div>
-                    </td>
-                </tr>
-                <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
-            </tbody>
-        </table>
-    </div>
-    <?php else: ?>
-    <div class="empty-state">
-        <i class="fas fa-list"></i>
-        <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem;">No Listings Yet</h3>
-        <p style="color: var(--color-gray); margin-bottom: 1.5rem;">Create your first listing to showcase your products or services.</p>
-        <?php if($canCreateMore): ?>
-            <a href="<?php echo e(route('listings.create')); ?>" class="btn btn-gradient">
-                <i class="fas fa-plus"></i> Create Your First Listing
-            </a>
-        <?php else: ?>
-            <a href="#" class="btn btn-gradient">
-                <i class="fas fa-star"></i> Upgrade to Create Listings
-            </a>
-        <?php endif; ?>
-    </div>
+                        </td>
+                        <td>
+                            <?php
+                                $st = $listing->status;
+                                $bc = match($st) {
+                                    'active'   => 'badge-active',
+                                    'pending'  => 'badge-pending',
+                                    'rejected' => 'badge-rejected',
+                                    'expired'  => 'badge-expired',
+                                    default    => 'badge-draft',
+                                };
+                            ?>
+                            <span class="badge <?php echo e($bc); ?>"><?php echo e(ucfirst($st)); ?></span>
+                            <?php if($listing->is_featured): ?>
+                                <span class="badge badge-featured" style="margin-left:4px;">Featured</span>
+                            <?php endif; ?>
+                        </td>
+                        <td class="hide-mobile" style="color:var(--dark); font-weight:500;">
+                            <?php if($listing->price): ?>
+                                &#8377;<?php echo e(number_format($listing->price, 2)); ?>
+
+                                <?php if($listing->price_type && $listing->price_type !== 'fixed'): ?>
+                                    <span style="font-size:.7rem; color:var(--gray); font-weight:400;">(<?php echo e($listing->price_type); ?>)</span>
+                                <?php endif; ?>
+                            <?php else: ?>
+                                <span style="color:var(--gray);">—</span>
+                            <?php endif; ?>
+                        </td>
+                        <td class="hide-mobile" style="color:var(--gray);"><?php echo e(number_format($listing->views_count ?? 0)); ?></td>
+                        <td class="hide-mobile" style="color:var(--gray); font-size:.8rem;"><?php echo e($listing->created_at->format('d M Y')); ?></td>
+                        <td>
+                            <div class="action-btns">
+                                <a href="<?php echo e(route('listings.edit', $listing)); ?>" class="btn-action btn-action-edit">
+                                    <i class="fas fa-pen"></i> Edit
+                                </a>
+                                <?php if($listing->status === 'active'): ?>
+                                    <a href="<?php echo e(route('public.listing.show', $listing->slug)); ?>" target="_blank" class="btn-action btn-action-view">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                <?php endif; ?>
+                                <form method="POST" action="<?php echo e(route('listings.destroy', $listing)); ?>"
+                                      onsubmit="return confirm('Delete this listing permanently?');" style="display:contents;">
+                                    <?php echo csrf_field(); ?>
+                                    <?php echo method_field('DELETE'); ?>
+                                    <button type="submit" class="btn-action btn-action-del">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+                </tbody>
+            </table>
+        </div>
     <?php endif; ?>
+</div>
+
 <?php $__env->stopSection(); ?>
 
 <?php echo $__env->make('layouts.dashboard', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH C:\Users\vvive\Herd\wisdom-lead\resources\views/listings/index.blade.php ENDPATH**/ ?>

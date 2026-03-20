@@ -127,6 +127,15 @@
                                 </form>
                             @endif
 
+                            @if($user->locked_until && $user->locked_until->isFuture())
+                                <form method="POST" action="{{ route('admin.users.unlock', $user) }}" style="display:inline;">
+                                    @csrf
+                                    <button type="submit" class="btn btn-warning btn-sm" title="Unlock Account">
+                                        <i class="fas fa-unlock"></i>
+                                    </button>
+                                </form>
+                            @endif
+
                             @if(!$user->is_admin)
                                 <form method="POST" action="{{ route('admin.users.destroy', $user) }}" style="display:inline;"
                                     onsubmit="return confirm('Permanently delete {{ addslashes($user->name) }}? All their data will be removed.')">

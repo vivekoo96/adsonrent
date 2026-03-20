@@ -229,7 +229,7 @@
         <h1>My Ads</h1>
         <p>Manage your promotional ads and track their performance.</p>
     </div>
-    <a href="{{ route('dashboard/ads.create') }}" class="btn-primary">
+    <a href="{{ route('ads.create') }}" class="btn-primary">
         <i class="fas fa-plus"></i> Create Ad
     </a>
 </div>
@@ -291,7 +291,7 @@
             <div class="empty-icon"><i class="fas fa-rectangle-ad"></i></div>
             <h2>No Ads Yet</h2>
             <p>Create your first ad to start promoting your listings and reach more buyers.</p>
-            <a href="{{ route('dashboard/ads.create') }}" class="btn-primary" style="margin:0 auto; width:fit-content;">
+            <a href="{{ route('ads.create') }}" class="btn-primary" style="margin:0 auto; width:fit-content;">
                 <i class="fas fa-plus"></i> Create Your First Ad
             </a>
         </div>
@@ -377,10 +377,10 @@
                         </td>
                         <td>
                             <div style="display:flex; gap:6px;">
-                                <a href="{{ route('dashboard/ads.edit', $ad) }}" style="display:inline-flex; align-items:center; gap:5px; padding:6px 12px; border-radius:var(--radius-md); font-size:.78rem; font-weight:600; border:1.5px solid var(--gray-200); background:#fff; color:var(--dark-600); text-decoration:none; transition:background var(--transition);" onmouseover="this.style.background='var(--primary-50)'; this.style.borderColor='var(--primary)'; this.style.color='var(--primary)';" onmouseout="this.style.background='#fff'; this.style.borderColor='var(--gray-200)'; this.style.color='var(--dark-600)';">
+                                <a href="{{ route('ads.edit', $ad) }}" style="display:inline-flex; align-items:center; gap:5px; padding:6px 12px; border-radius:var(--radius-md); font-size:.78rem; font-weight:600; border:1.5px solid var(--gray-200); background:#fff; color:var(--dark-600); text-decoration:none; transition:background var(--transition);" onmouseover="this.style.background='var(--primary-50)'; this.style.borderColor='var(--primary)'; this.style.color='var(--primary)';" onmouseout="this.style.background='#fff'; this.style.borderColor='var(--gray-200)'; this.style.color='var(--dark-600)';">
                                     <i class="fas fa-pen"></i> Edit
                                 </a>
-                                <form method="POST" action="{{ route('dashboard/ads.destroy', $ad) }}"
+                                <form method="POST" action="{{ route('ads.destroy', $ad) }}"
                                       onsubmit="return confirm('Delete this ad?');" style="display:contents;">
                                     @csrf
                                     @method('DELETE')

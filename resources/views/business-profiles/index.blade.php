@@ -254,7 +254,7 @@
         <h1>My Business Profiles</h1>
         <p>Manage and monitor all your business listings.</p>
     </div>
-    <a href="{{ route('dashboard/business-profiles.create') }}" class="btn-primary">
+    <a href="{{ route('business-profiles.create') }}" class="btn-primary">
         <i class="fas fa-plus"></i> Add Business Profile
     </a>
 </div>
@@ -278,7 +278,7 @@
         <div class="empty-icon"><i class="fas fa-building"></i></div>
         <h2>No Business Profiles Yet</h2>
         <p>Create your first business profile to start listing your products and services on Adsonrent.</p>
-        <a href="{{ route('dashboard/business-profiles.create') }}" class="btn-primary">
+        <a href="{{ route('business-profiles.create') }}" class="btn-primary">
             <i class="fas fa-plus"></i> Create Business Profile
         </a>
     </div>
@@ -349,7 +349,7 @@
 
                 {{-- Actions --}}
                 <div class="profile-actions">
-                    <a href="{{ route('dashboard/business-profiles.edit', $profile) }}" class="btn-action btn-action-edit">
+                    <a href="{{ route('business-profiles.edit', $profile) }}" class="btn-action btn-action-edit">
                         <i class="fas fa-pen"></i> Edit
                     </a>
                     @if($profile->status === 'active')
@@ -357,7 +357,7 @@
                             <i class="fas fa-eye"></i> View
                         </a>
                     @endif
-                    <form method="POST" action="{{ route('dashboard/business-profiles.destroy', $profile) }}"
+                    <form method="POST" action="{{ route('business-profiles.destroy', $profile) }}"
                           onsubmit="return confirm('Are you sure you want to delete {{ addslashes($profile->business_name) }}? This cannot be undone.');"
                           style="display:contents;">
                         @csrf
