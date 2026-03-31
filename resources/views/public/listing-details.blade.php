@@ -1,4 +1,4 @@
-<x-layouts.app :title="$listing->title . ' – ' . settings('site_name', 'Adsonrent')">
+<x-layouts.app :title="trim(($listing->businessProfile?->business_name ? $listing->businessProfile->business_name . ' — ' : '') . $listing->title . ($listing->location_city ? ' in ' . $listing->location_city : '') . ' | Adsonrent')">
 
     @php
         $imgs = is_array($listing->images) ? $listing->images : (json_decode($listing->images, true) ?? []);
@@ -7,15 +7,40 @@
     @endphp
 
     @push('meta')
-        <meta name="description" content="{{ Str::limit(strip_tags($listing->description), 160) }}">
-        <meta property="og:title" content="{{ $listing->title }}">
-        <meta property="og:description" content="{{ Str::limit(strip_tags($listing->description), 160) }}">
+        @php
+            $metaDesc = "Contact " . ($listing->businessProfile?->business_name ?? 'us') . " for " . $listing->title . ($listing->location_city ? " in " . $listing->location_city : "") . ". View pricing, photos & enquire directly on Adsonrent — India's Business Marketplace.";
+        @endphp
+        <meta name="description" content="{{ $metaDesc }}">
+        <meta property="og:title" content="{{ trim(($listing->businessProfile?->business_name ? $listing->businessProfile->business_name . ' — ' : '') . $listing->title . ($listing->location_city ? ' in ' . $listing->location_city : '') . ' | Adsonrent') }}">
+        <meta property="og:description" content="{{ $metaDesc }}">
         @if(count($imgs) > 0)
             <meta property="og:image" content="{{ asset('storage/' . $imgs[0]) }}">
         @endif
     @endpush
 
     @push('meta')
+        @php
+            $localBusinessSchema = [
+                '@context' => 'https://schema.org',
+                '@type' => 'LocalBusiness',
+                'name' => $listing->businessProfile?->business_name ?? $listing->title,
+                'image' => count($imgs) > 0 ? asset('storage/' . $imgs[0]) : '',
+                'telephone' => $listing->businessProfile?->phone ?? '',
+                'address' => [
+                    '@type' => 'PostalAddress',
+                    'addressLocality' => $listing->location_city ?? '',
+                    'addressRegion' => $listing->location_state ?? '',
+                    'addressCountry' => $listing->location_country ?? ''
+                ],
+                'priceRange' => $listing->price ? '₹' . number_format($listing->price) : '₹₹'
+            ];
+            
+            // Add category if available
+            if($listing->businessProfile && $listing->businessProfile->categories->first()) {
+                $localBusinessSchema['@type'] = array_merge(['LocalBusiness'], [$listing->businessProfile->categories->first()->name]);
+            }
+        @endphp
+        <script type="application/ld+json">{!! json_encode($localBusinessSchema, JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES) !!}</script>
         @if(!empty($serviceSchema))<script type="application/ld+json">{!! json_encode($serviceSchema, JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES) !!}</script>@endif
         @if(!empty($faqSchema))<script type="application/ld+json">{!! json_encode($faqSchema, JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES) !!}</script>@endif
         @if(!empty($breadcrumbSchema))<script type="application/ld+json">{!! json_encode($breadcrumbSchema, JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES) !!}</script>@endif

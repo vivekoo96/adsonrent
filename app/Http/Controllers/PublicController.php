@@ -197,44 +197,10 @@ class PublicController extends Controller
     }
 
     /**
-     * Show listings in a category filtered by country.
-     */
-    public function categoryByCountry(Category $category, $country)
-    {
-        $listings = Listing::with('businessProfile')
-            ->where('status', 'active')
-            ->where('expires_at', '>', now())
-            ->whereHas('businessProfile.categories', function($q) use ($category) {
-                $q->where('categories.id', $category->id);
-            })
-            ->whereHas('businessProfile', function($q) use ($country) {
-                $q->where('country', $country);
-            })
-            ->latest()
-            ->paginate(12);
-
-        $businesses = \App\Models\BusinessProfile::where('status', 'approved')
-            ->whereHas('categories', function($q) use ($category) {
-                $q->where('categories.id', $category->id);
-            })
-            ->where('country', $country)
-            ->latest()
-            ->take(10)
-            ->get();
-
-        return view('public.category', [
-            'category' => $category,
-            'listings' => $listings,
-            'businesses' => $businesses,
-            'country' => $country,
-            'categories' => Category::whereNull('parent_id')->where('is_active', true)->get(),
-        ]);
-    }
-
-    /**
      * Show listings in a category filtered by city.
+     * URL Structure: /[city]/[category]
      */
-    public function categoryByCity(Category $category, $country, $city)
+    public function cityCategory($city, Category $category)
     {
         $listings = Listing::with('businessProfile')
             ->where('status', 'active')
@@ -242,8 +208,8 @@ class PublicController extends Controller
             ->whereHas('businessProfile.categories', function($q) use ($category) {
                 $q->where('categories.id', $category->id);
             })
-            ->whereHas('businessProfile', function($q) use ($country, $city) {
-                $q->where('country', $country)->where('city', $city);
+            ->whereHas('businessProfile', function($q) use ($city) {
+                $q->where('city', $city);
             })
             ->latest()
             ->paginate(12);
@@ -252,7 +218,6 @@ class PublicController extends Controller
             ->whereHas('categories', function($q) use ($category) {
                 $q->where('categories.id', $category->id);
             })
-            ->where('country', $country)
             ->where('city', $city)
             ->latest()
             ->take(10)
@@ -262,7 +227,6 @@ class PublicController extends Controller
             'category' => $category,
             'listings' => $listings,
             'businesses' => $businesses,
-            'country' => $country,
             'city' => $city,
             'categories' => Category::whereNull('parent_id')->where('is_active', true)->get(),
         ]);

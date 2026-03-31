@@ -1,6 +1,6 @@
-<x-layouts.app :title="$category->name . ' Businesses & Listings - Adsonrent India'">
+<x-layouts.app :title="isset($city) ? 'Top ' . $category->name . ' in ' . ucfirst($city) . ' | Best ' . $category->name . ' Services — Adsonrent' : $category->name . ' Businesses & Listings - Adsonrent India'">
 @push('meta')
-<meta name="description" content="Find verified {{ $category->name }} businesses and listings in India. Browse {{ $listings->total() }} quality listings on Adsonrent.">
+<meta name="description" content="Find verified {{ $category->name }} businesses and listings{{ isset($city) ? ' in ' . ucfirst($city) : ' across India' }}. Browse {{ $listings->total() }} quality listings on Adsonrent.">
 @endpush
 @push('styles')
 <style>
@@ -42,16 +42,14 @@ a.l-title:hover{color:var(--primary)}
 
 <div class="cat-hero">
     <div style="max-width:1400px;margin:0 auto;">
-        @if(isset($country) || isset($city))
+        @if(isset($city))
         <div style="font-size:.8125rem;color:rgba(255,255,255,.7);margin-bottom:.5rem;">
             <a href="{{ route('category.show', $category->slug) }}" style="color:rgba(255,255,255,.8);">{{ $category->name }}</a>
-            @if(isset($country)) › <a href="{{ route('category.country', [$category->slug, $country]) }}" style="color:rgba(255,255,255,.8);">{{ $country }}</a>@endif
-            @if(isset($city)) › {{ $city }}@endif
+            › <a href="{{ route('city.category', [$city, $category->slug]) }}" style="color:rgba(255,255,255,.8);">{{ ucfirst($city) }}</a>
         </div>
         @endif
         <h1>
-            @if(isset($city)){{ $category->name }} in {{ $city }}
-            @elseif(isset($country)){{ $category->name }} in {{ $country }}
+            @if(isset($city)){{ $category->name }} in {{ ucfirst($city) }}
             @else{{ $category->name }}@endif
         </h1>
         <p>{{ $category->description ?? 'Browse verified businesses and quality listings in ' . $category->name . ' across India.' }}</p>
@@ -90,7 +88,7 @@ a.l-title:hover{color:var(--primary)}
 
     <div>
         <h2 class="section-hd"><i class="fas fa-list"></i>
-            Listings @if(isset($city))in {{ $city }}@elseif(isset($country))in {{ $country }}@else in {{ $category->name }}@endif
+            Listings @if(isset($city))in {{ ucfirst($city) }}@else in {{ $category->name }}@endif
         </h2>
 
         @if($listings->count() > 0)

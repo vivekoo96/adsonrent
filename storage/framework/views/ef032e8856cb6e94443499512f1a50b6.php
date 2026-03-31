@@ -529,14 +529,28 @@
     </style>
     <?php $__env->stopPush(); ?>
 
+    <?php $__env->startPush('meta'); ?>
+        <?php
+            $orgSchema = [
+                '@context'    => 'https://schema.org',
+                '@type'       => 'Organization',
+                'name'        => 'Adsonrent',
+                'url'         => url('/'),
+                'logo'        => asset('images/logo.png'),
+                'description' => 'India\'s Business Marketplace. Discover verified businesses, local services, and professional B2B listings across India.',
+            ];
+        ?>
+        <script type="application/ld+json"><?php echo json_encode($orgSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE); ?></script>
+    <?php $__env->stopPush(); ?>
+
     
     <section class="hero">
         <div class="hero-content">
             <span class="hero-badge">
-                <i class="fas fa-fire"></i> India's #1 Professional B2B Directory
+                <i class="fas fa-fire"></i> India's Business Marketplace
             </span>
-            <h1>Build a Professional Business Profile That Gets Discovered Globally</h1>
-            <p class="hero-sub">Connect with thousands of verified businesses across India. Post listings, find suppliers, and grow your network on the leading B2B directory platform.</p>
+            <h1>Find Any Business. Anywhere in India.</h1>
+            <p class="hero-sub">List your services • Find verified businesses • Grow faster</p>
 
             <form class="hero-search" action="<?php echo e(route('search')); ?>" method="GET">
                 <input type="text" name="q" placeholder="Search listings, businesses, categories…" value="<?php echo e(request('q')); ?>" autocomplete="off">
@@ -552,21 +566,24 @@
                 <div class="stat-icon"><i class="fas fa-building"></i></div>
                 <div>
                     <div class="stat-label">Businesses</div>
-                    <div class="stat-value"><?php echo e(number_format(\App\Models\BusinessProfile::where('status','approved')->count())); ?>+</div>
+                    <?php $bCount = \App\Models\BusinessProfile::where('status','approved')->count(); ?>
+                    <div class="stat-value"><?php echo e($bCount > 0 ? number_format($bCount) . '+' : 'Growing Fast'); ?></div>
                 </div>
             </div>
             <div class="stat-item">
                 <div class="stat-icon"><i class="fas fa-list-check"></i></div>
                 <div>
                     <div class="stat-label">Active Listings</div>
-                    <div class="stat-value"><?php echo e(number_format(\App\Models\Listing::where('status','active')->count())); ?>+</div>
+                    <?php $lCount = \App\Models\Listing::where('status','active')->count(); ?>
+                    <div class="stat-value"><?php echo e($lCount > 0 ? number_format($lCount) . '+' : 'Growing Fast'); ?></div>
                 </div>
             </div>
             <div class="stat-item">
                 <div class="stat-icon"><i class="fas fa-grid-2"></i></div>
                 <div>
                     <div class="stat-label">Categories</div>
-                    <div class="stat-value"><?php echo e(number_format(\App\Models\Category::where('is_active',true)->count())); ?>+</div>
+                    <?php $cCount = \App\Models\Category::where('is_active',true)->count(); ?>
+                    <div class="stat-value"><?php echo e($cCount > 0 ? number_format($cCount) . '+' : 'Growing Fast'); ?></div>
                 </div>
             </div>
             <div class="stat-item">

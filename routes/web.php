@@ -148,5 +148,4 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
 
 
 Route::get('/{category:slug}',               [\App\Http\Controllers\PublicController::class, 'category'])->name('category.show');
-Route::get('/{category:slug}/{country}',     [\App\Http\Controllers\PublicController::class, 'categoryByCountry'])->name('category.country');
-Route::get('/{category:slug}/{country}/{city}', [\App\Http\Controllers\PublicController::class, 'categoryByCity'])->name('category.city');
+Route::get('/{city}/{category:slug}', [\App\Http\Controllers\PublicController::class, 'cityCategory'])->name('city.category');

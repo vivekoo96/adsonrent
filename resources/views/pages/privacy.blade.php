@@ -136,7 +136,7 @@
         <h2 id="sharing">Sharing with Third Parties</h2>
         <p>We do not sell your personal data. We may share data with trusted third parties in the following circumstances:</p>
         <ul>
-            <li><strong>Payment Processors:</strong> Razorpay, Stripe, or other gateways to process transactions securely.</li>
+            <li><strong>Payment Processors:</strong> Razorpay (PCI DSS compliant) to process transactions securely. We do not store any payment information.</li>
             <li><strong>Analytics Providers:</strong> Aggregated, anonymised analytics to understand platform usage (e.g., Google Analytics).</li>
             <li><strong>Email Service Providers:</strong> To deliver transactional and marketing emails.</li>
             <li><strong>Hosting &amp; Infrastructure:</strong> Cloud infrastructure providers who store your data on servers in compliance with Indian data localisation requirements.</li>
@@ -166,7 +166,7 @@
             <li><strong>Withdraw Consent:</strong> Withdraw consent for marketing communications at any time.</li>
             <li><strong>Grievance Redressal:</strong> Raise a complaint with our Data Protection Officer.</li>
         </ul>
-        <p>To exercise these rights, please visit our <a href="{{ route('gdpr') }}" style="color:var(--primary);">Data Rights page</a> or email us at <a href="mailto:privacy@adsonrent.com" style="color:var(--primary);">privacy@adsonrent.com</a>.</p>
+        <p>To exercise these rights, please visit our <a href="{{ route('gdpr') }}" style="color:var(--primary);">Data Rights page</a> or email us at <a href="mailto:hello@adsonrent.com" style="color:var(--primary);">hello@adsonrent.com</a>.</p>
 
         <h2 id="security">Security</h2>
         <p>We implement industry-standard security measures including SSL/TLS encryption, hashed passwords (bcrypt), regular security audits, access controls, and intrusion detection systems. However, no internet transmission is completely secure. We encourage you to use a strong, unique password for your Adsonrent account.</p>
@@ -184,7 +184,7 @@
         <h2 id="contact">Contact Us</h2>
         <p>If you have questions about this Privacy Policy or how we handle your data, please contact us:</p>
         <ul>
-            <li><strong>Email:</strong> <a href="mailto:privacy@adsonrent.com" style="color:var(--primary);">privacy@adsonrent.com</a></li>
+            <li><strong>Email:</strong> <a href="mailto:hello@adsonrent.com" style="color:var(--primary);">hello@adsonrent.com</a></li>
             <li><strong>Address:</strong> Adsonrent, WeWork Prestige Atlanta, Koramangala, Bengaluru, Karnataka 560034, India</li>
             <li><strong>Contact Form:</strong> <a href="{{ route('contact') }}" style="color:var(--primary);">adsonrent.com/contact</a></li>
         </ul>

@@ -7,21 +7,21 @@
     <meta name="robots" content="<?php echo e(settings('meta_robots', 'index, follow')); ?>">
     <link rel="canonical" href="<?php echo e(url()->current()); ?>">
 
-    <title><?php echo e($title ?? settings('meta_title', 'Adsonrent - Professional Business Directory')); ?></title>
+    <title><?php echo e($title ?? settings('meta_title', 'Adsonrent - India\'s Business Marketplace')); ?></title>
 
-    <meta name="description" content="<?php echo e($description ?? settings('meta_description', 'Adsonrent is India\'s premier professional business directory. Discover verified businesses, post listings, and connect with buyers and sellers across India.')); ?>">
-    <meta name="keywords" content="<?php echo e(settings('meta_keywords', 'business directory India, B2B listings, Indian businesses, professional directory')); ?>">
+    <meta name="description" content="<?php echo e($description ?? settings('meta_description', 'Contact businesses for services in India. View pricing, photos & enquire directly on Adsonrent — India\'s Business Marketplace.')); ?>">
+    <meta name="keywords" content="<?php echo e(settings('meta_keywords', 'business marketplace India, local services, Indian businesses, verified sellers')); ?>">
 
     
     <meta property="og:type" content="website">
     <meta property="og:url" content="<?php echo e(url()->current()); ?>">
-    <meta property="og:title" content="<?php echo e($title ?? settings('meta_title', 'Adsonrent - Professional Business Directory')); ?>">
-    <meta property="og:description" content="<?php echo e($description ?? settings('meta_description', 'India\'s premier professional business directory.')); ?>">
+    <meta property="og:title" content="<?php echo e($title ?? settings('meta_title', 'Adsonrent - India\'s Business Marketplace')); ?>">
+    <meta property="og:description" content="<?php echo e($description ?? settings('meta_description', 'Contact businesses for services in India. View pricing, photos & enquire directly on Adsonrent — India\'s Business Marketplace.')); ?>">
     <meta property="og:image" content="<?php echo e(settings('og_image', asset('images/og-default.jpg'))); ?>">
     <meta property="og:site_name" content="<?php echo e(settings('site_name', 'Adsonrent')); ?>">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="<?php echo e($title ?? settings('meta_title', 'Adsonrent - Professional Business Directory')); ?>">
-    <meta name="twitter:description" content="<?php echo e($description ?? settings('meta_description', 'India\'s premier professional business directory.')); ?>">
+    <meta name="twitter:title" content="<?php echo e($title ?? settings('meta_title', 'Adsonrent - India\'s Business Marketplace')); ?>">
+    <meta name="twitter:description" content="<?php echo e($description ?? settings('meta_description', 'Contact businesses for services in India. View pricing, photos & enquire directly on Adsonrent — India\'s Business Marketplace.')); ?>">
     <meta name="twitter:image" content="<?php echo e(settings('og_image', asset('images/og-default.jpg'))); ?>">
 
     <?php echo $__env->yieldPushContent('meta'); ?>
@@ -616,7 +616,7 @@
                 
                 <div class="footer-brand-col">
                     <span class="brand-name"><?php echo e(settings('site_name', 'Adsonrent')); ?></span>
-                    <p class="footer-tagline">India's premier professional business directory. Connect with verified businesses, post listings, and grow your brand across India and beyond.</p>
+                    <p class="footer-tagline">India's Business Marketplace. Connect with verified businesses, post your services, and grow your brand across India.</p>
                     <div class="footer-social">
                         <?php if(settings('facebook_url')): ?>
                             <a href="<?php echo e(settings('facebook_url')); ?>" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
@@ -675,9 +675,9 @@
                             </a>
                         </li>
                         <li>
-                            <a href="tel:<?php echo e(settings('contact_phone', '+91-9999999999')); ?>">
+                            <a href="tel:<?php echo e(settings('contact_phone', '')); ?>">
                                 <i class="fas fa-phone" style="width:14px; margin-right:6px; opacity:.6;"></i>
-                                <?php echo e(settings('contact_phone', '+91-9999999999')); ?>
+                                <?php echo e(settings('contact_phone', 'Update in Admin')); ?>
 
                             </a>
                         </li>

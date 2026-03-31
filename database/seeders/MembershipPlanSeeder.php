@@ -27,35 +27,36 @@ class MembershipPlanSeeder extends Seeder
                 'sort_order' => 1,
             ],
             [
-                'name' => 'Premium',
-                'slug' => 'premium',
-                'description' => 'For serious businesses',
-                'price' => 29.99,
+                'name' => 'Pro',
+                'slug' => 'pro',
+                'description' => 'For growing businesses',
+                'price' => 299.00,
+                'duration_days' => 30,
+                'is_lifetime' => false,
+                'features' => [
+                    '5 Listings',
+                    'No Expiry date',
+                    'Featured Profile',
+                    'Priority Support',
+                    'WhatsApp Integration'
+                ],
+                'max_listings' => 5,
+                'sort_order' => 2,
+            ],
+            [
+                'name' => 'Elite',
+                'slug' => 'elite',
+                'description' => 'Maximum visibility & leads',
+                'price' => 999.00,
                 'duration_days' => 30,
                 'is_lifetime' => false,
                 'features' => [
                     'Unlimited Listings',
                     'No Expiry date',
-                    'Featured Profile',
-                    'Priority Support',
-                    'Advanced Analytics'
-                ],
-                'max_listings' => null, // Unlimited
-                'sort_order' => 2,
-            ],
-            [
-                'name' => 'Lifetime',
-                'slug' => 'lifetime',
-                'description' => 'Pay once, own it forever',
-                'price' => 299.99,
-                'duration_days' => null,
-                'is_lifetime' => true,
-                'features' => [
-                    'All Premium Features',
-                    'One-time Payment',
-                    'Lifetime Access',
-                    'Dedicated Manager',
-                    'Verified Badge'
+                    'Top Search Placement',
+                    'Dedicated Account Manager',
+                    'Verified Badge',
+                    'WhatsApp Integration'
                 ],
                 'max_listings' => null, // Unlimited
                 'sort_order' => 3,

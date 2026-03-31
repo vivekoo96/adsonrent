@@ -140,7 +140,7 @@
 
         <h2 id="payment">5. Payment Terms</h2>
         <h3>Subscription Fees</h3>
-        <p>Paid subscription plans are billed as described at the time of purchase. All prices are in Indian Rupees (₹) and inclusive of applicable taxes unless otherwise stated.</p>
+        <p>Paid subscription plans are billed as described at the time of purchase. All prices are in Indian Rupees (₹) and inclusive of applicable taxes unless otherwise stated. We reserve the right to change our prices, but we will provide at least 30 days advance notice before applying new prices to your active subscription.</p>
         <h3>Payment Methods</h3>
         <p>We accept UPI, net banking, credit/debit cards, and other payment methods available through our payment processors. All transactions are processed securely by authorised payment gateways.</p>
         <h3>Refund Policy</h3>

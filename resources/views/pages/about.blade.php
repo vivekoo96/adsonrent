@@ -299,110 +299,85 @@
 
 {{-- Hero --}}
 <section class="about-hero">
-    <h1>India's Most Trusted<br>Business Directory</h1>
-    <p>Empowering Indian businesses to connect, grow, and thrive in the digital economy.</p>
+    <h1>About Adsonrent</h1>
+    <p>Adsonrent — India Ka Apna Business Marketplace</p>
 </section>
 
-{{-- Stats --}}
-<div class="stats-section">
-    <div class="stats-grid">
-        <div class="stat-card">
-            <div class="stat-icon"><i class="fas fa-building"></i></div>
-            <div class="stat-number">10,000+</div>
-            <div class="stat-label">Registered Businesses</div>
-        </div>
-        <div class="stat-card">
-            <div class="stat-icon"><i class="fas fa-list-check"></i></div>
-            <div class="stat-number">50,000+</div>
-            <div class="stat-label">Active Listings</div>
-        </div>
-        <div class="stat-card">
-            <div class="stat-icon"><i class="fas fa-grid-2"></i></div>
-            <div class="stat-number">500+</div>
-            <div class="stat-label">Business Categories</div>
-        </div>
-        <div class="stat-card">
-            <div class="stat-icon"><i class="fas fa-map-location-dot"></i></div>
-            <div class="stat-number">25+</div>
-            <div class="stat-label">States Covered</div>
-        </div>
+{{-- Intro --}}
+<section class="section" style="padding-bottom: 0;">
+    <div style="text-align:center; max-width:800px; margin:0 auto;">
+        <p class="section-sub" style="margin: 0 auto; font-size: 1.2rem;">
+            We built Adsonrent with one simple belief: every Indian business deserves to be found. Whether you are a CA in Jaipur, a textile exporter in Surat, a web developer in Bangalore, or a plumber in Lucknow — your customers are searching for you online. Adsonrent makes sure they find you.
+        </p>
     </div>
-</div>
+</section>
 
 {{-- Mission --}}
 <section class="section">
-    <div class="story-grid">
-        <div class="story-text">
+    <div class="story-grid" style="grid-template-columns: 1fr; text-align: center;">
+        <div class="story-text" style="max-width: 800px; margin: 0 auto;">
             <span class="section-label">Our Mission</span>
-            <h2 class="section-title">Connecting Indian Businesses with the Right Partners</h2>
-            <p>At Adsonrent, we believe every Indian business deserves a powerful digital presence. Our mission is to bridge the gap between buyers and sellers, service providers and their clients — building a vibrant, trusted B2B ecosystem across India.</p>
-            <p>We focus relentlessly on quality. Every listing on Adsonrent goes through a verification process, ensuring that businesses searching our directory find genuine, professional partners they can trust. From startups in Bengaluru to manufacturers in Surat, we serve businesses of every size and sector.</p>
-            <p>Our platform is built for India — multilingual, mobile-first, and designed to work on connections from Mumbai to Mizoram.</p>
-        </div>
-        <div class="story-image-block">
-            <i class="fas fa-handshake"></i>
-            <h3>Built for Bharat</h3>
-            <p>A quality-first professional directory purpose-built for Indian businesses, connecting entrepreneurs, professionals, and enterprises across every state.</p>
+            <h2 class="section-title">Connecting Indian Businesses</h2>
+            <p style="font-size: 1.1rem; color: var(--gray); line-height: 1.75;">To connect every Indian business — big or small — with the customers who need them most. We are building India's most trusted business marketplace where verified sellers meet genuine buyers.</p>
         </div>
     </div>
 </section>
 
-{{-- Our Story --}}
+{{-- Why Adsonrent --}}
 <div class="values-section">
     <div class="section">
         <div style="text-align:center; margin-bottom:0;">
-            <span class="section-label">Our Story</span>
-            <h2 class="section-title">Why We Built Adsonrent</h2>
-            <p class="section-sub" style="margin: 0 auto;">
-                Finding a reliable business partner in India has always been harder than it should be. Generic global directories don't understand the Indian market — the regional nuances, the trust dynamics, the diversity of industries. We built Adsonrent to fix that. Starting with a small team of entrepreneurs who had experienced this frustration firsthand, we set out to create a directory that puts quality, verification, and user experience at the centre. Today, Adsonrent is the go-to professional B2B directory for businesses that want to be found by the right people — and for buyers who demand verified, professional listings they can rely on.
-            </p>
+            <span class="section-label">Features</span>
+            <h2 class="section-title">Why Adsonrent?</h2>
         </div>
 
-        {{-- Values --}}
-        <div class="values-grid" style="margin-top: 64px;">
+        <div class="values-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
             <div class="value-card">
-                <div class="value-icon"><i class="fas fa-medal"></i></div>
-                <h3>Quality First</h3>
-                <p>We maintain rigorous standards for every listing. Poor-quality, spammy, or misleading entries are removed so you always find genuine businesses.</p>
+                <div class="value-icon"><i class="fas fa-bolt"></i></div>
+                <h3>Free to list</h3>
+                <p>Start your profile in under 5 minutes</p>
             </div>
             <div class="value-card">
                 <div class="value-icon"><i class="fas fa-shield-check"></i></div>
-                <h3>Verified Businesses</h3>
-                <p>Our verification process ensures that businesses listed on Adsonrent are real, registered, and operating — giving you confidence in every connection.</p>
+                <h3>Verified businesses</h3>
+                <p>Real GST and email verified sellers</p>
             </div>
             <div class="value-card">
-                <div class="value-icon"><i class="fas fa-lock"></i></div>
-                <h3>Privacy Protected</h3>
-                <p>We take data privacy seriously. Your personal information and business data are protected in compliance with Indian IT Act 2000 and global best practices.</p>
+                <div class="value-icon"><i class="fas fa-map-location-dot"></i></div>
+                <h3>India-wide reach</h3>
+                <p>500+ cities, 20+ categories</p>
             </div>
             <div class="value-card">
-                <div class="value-icon"><i class="fas fa-flag"></i></div>
-                <h3>India Focused</h3>
-                <p>Built by Indians, for India. From GST compliance to regional language support, every feature is designed with the Indian business context in mind.</p>
+                <div class="value-icon"><i class="fas fa-comments"></i></div>
+                <h3>Direct connect</h3>
+                <p>Buyers contact sellers directly, no middlemen</p>
             </div>
-        </div>
-
-        {{-- Team --}}
-        <div class="team-banner">
-            <div class="team-avatars">
-                <span>A</span>
-                <span>R</span>
-                <span>S</span>
-                <span>V</span>
-                <span>+</span>
-            </div>
-            <div class="team-text">
-                <h3>Built by a passionate team of entrepreneurs</h3>
-                <p>Adsonrent is the work of a dedicated team who understand what Indian businesses need. We have backgrounds in technology, marketing, and business development — and we've all felt the pain of finding reliable B2B partners in India. We're committed to solving that problem for you.</p>
+            <div class="value-card">
+                <div class="value-icon"><i class="fas fa-rocket"></i></div>
+                <h3>Grow faster</h3>
+                <p>Featured listings get 10x more visibility</p>
             </div>
         </div>
     </div>
 </div>
+
+{{-- India Ka Apna --}}
+<section class="section" style="text-align: center; max-width: 900px; margin: 0 auto;">
+    <span class="section-label">Digital Showroom</span>
+    <h2 class="section-title">India Ka Apna Business Marketplace</h2>
+    <p class="section-sub" style="margin: 0 auto;">
+        Adsonrent sirf ek directory nahi hai — ye aapka digital showroom hai. Yahan aap apni services list karo, apne products showcase karo, aur directly apne customers se connect karo. Free mein shuru karo, aur jab aapka business badhne lage — hamare Pro aur Elite plans se aur bhi aage niklo.
+    </p>
+
+    <div style="margin-top: 40px; font-weight: 600; font-size: 1.1rem; color: var(--primary);">
+        Contact: hello@adsonrent.com  |  adsonrent.com
+    </div>
+</section>
 
 {{-- CTA --}}
 <section class="cta-section">
     <h2>List Your Business Today — It's Free</h2>
-    <p>Join 10,000+ Indian businesses already growing with Adsonrent. No credit card required.</p>
+    <p>Join thousands of Indian businesses already growing with Adsonrent. No credit card required.</p>
     <a href="{{ route('register') }}" class="btn-white">
         <i class="fas fa-plus"></i> Create Free Listing
     </a>

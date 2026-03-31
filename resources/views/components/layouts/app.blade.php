@@ -7,21 +7,21 @@
     <meta name="robots" content="{{ settings('meta_robots', 'index, follow') }}">
     <link rel="canonical" href="{{ url()->current() }}">
 
-    <title>{{ $title ?? settings('meta_title', 'Adsonrent - Professional Business Directory') }}</title>
+    <title>{{ $title ?? settings('meta_title', 'Adsonrent - India\'s Business Marketplace') }}</title>
 
-    <meta name="description" content="{{ $description ?? settings('meta_description', 'Adsonrent is India\'s premier professional business directory. Discover verified businesses, post listings, and connect with buyers and sellers across India.') }}">
-    <meta name="keywords" content="{{ settings('meta_keywords', 'business directory India, B2B listings, Indian businesses, professional directory') }}">
+    <meta name="description" content="{{ $description ?? settings('meta_description', 'Contact businesses for services in India. View pricing, photos & enquire directly on Adsonrent — India\'s Business Marketplace.') }}">
+    <meta name="keywords" content="{{ settings('meta_keywords', 'business marketplace India, local services, Indian businesses, verified sellers') }}">
 
     {{-- Open Graph --}}
     <meta property="og:type" content="website">
     <meta property="og:url" content="{{ url()->current() }}">
-    <meta property="og:title" content="{{ $title ?? settings('meta_title', 'Adsonrent - Professional Business Directory') }}">
-    <meta property="og:description" content="{{ $description ?? settings('meta_description', 'India\'s premier professional business directory.') }}">
+    <meta property="og:title" content="{{ $title ?? settings('meta_title', 'Adsonrent - India\'s Business Marketplace') }}">
+    <meta property="og:description" content="{{ $description ?? settings('meta_description', 'Contact businesses for services in India. View pricing, photos & enquire directly on Adsonrent — India\'s Business Marketplace.') }}">
     <meta property="og:image" content="{{ settings('og_image', asset('images/og-default.jpg')) }}">
     <meta property="og:site_name" content="{{ settings('site_name', 'Adsonrent') }}">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="{{ $title ?? settings('meta_title', 'Adsonrent - Professional Business Directory') }}">
-    <meta name="twitter:description" content="{{ $description ?? settings('meta_description', 'India\'s premier professional business directory.') }}">
+    <meta name="twitter:title" content="{{ $title ?? settings('meta_title', 'Adsonrent - India\'s Business Marketplace') }}">
+    <meta name="twitter:description" content="{{ $description ?? settings('meta_description', 'Contact businesses for services in India. View pricing, photos & enquire directly on Adsonrent — India\'s Business Marketplace.') }}">
     <meta name="twitter:image" content="{{ settings('og_image', asset('images/og-default.jpg')) }}">
 
     @stack('meta')
@@ -614,7 +614,7 @@
                 {{-- Brand column --}}
                 <div class="footer-brand-col">
                     <span class="brand-name">{{ settings('site_name', 'Adsonrent') }}</span>
-                    <p class="footer-tagline">India's premier professional business directory. Connect with verified businesses, post listings, and grow your brand across India and beyond.</p>
+                    <p class="footer-tagline">India's Business Marketplace. Connect with verified businesses, post your services, and grow your brand across India.</p>
                     <div class="footer-social">
                         @if(settings('facebook_url'))
                             <a href="{{ settings('facebook_url') }}" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
@@ -672,9 +672,9 @@
                             </a>
                         </li>
                         <li>
-                            <a href="tel:{{ settings('contact_phone', '+91-9999999999') }}">
+                            <a href="tel:{{ settings('contact_phone', '') }}">
                                 <i class="fas fa-phone" style="width:14px; margin-right:6px; opacity:.6;"></i>
-                                {{ settings('contact_phone', '+91-9999999999') }}
+                                {{ settings('contact_phone', 'Update in Admin') }}
                             </a>
                         </li>
                         @if(settings('contact_address'))

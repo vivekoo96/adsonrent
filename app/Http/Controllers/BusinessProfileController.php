@@ -34,7 +34,16 @@ class BusinessProfileController extends Controller
     public function store(StoreBusinessProfileRequest $request)
     {
         $data = $request->validated();
-        
+
+        // Convert services textarea (one per line) to array
+        if (!empty($data['services'])) {
+            $data['services'] = array_values(array_filter(
+                array_map('trim', explode("\n", $data['services']))
+            ));
+        } else {
+            unset($data['services']);
+        }
+
         // Handle logo upload
         if ($request->hasFile('logo')) {
             $data['logo'] = $this->uploadImage($request->file('logo'), 'logo');

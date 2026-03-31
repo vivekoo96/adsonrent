@@ -17,16 +17,16 @@ class StoreBusinessProfileRequest extends FormRequest
         return [
             'business_name' => 'required|string|max:255',
             'description' => 'required|string|min:50',
-            'email' => 'required|email|max:255',
-            'phone' => 'required|string|max:20',
+            'email' => 'nullable|email|max:255',
+            'phone' => 'nullable|string|max:20',
             'categories' => 'required|array|min:1|max:3',
             'categories.*' => 'exists:categories,id',
-            
+
             // Location
             'address' => 'nullable|string|max:500',
-            'city' => 'required|string|max:100',
+            'city' => 'nullable|string|max:100',
             'state' => 'nullable|string|max:100',
-            'country' => 'required|string|max:100',
+            'country' => 'nullable|string|max:100',
             'postal_code' => 'nullable|string|max:20',
             
             // Images
@@ -41,6 +41,9 @@ class StoreBusinessProfileRequest extends FormRequest
             'instagram_link' => 'nullable|url|max:255',
             'whatsapp_link' => 'nullable|url|max:255',
             
+            // Services (one per line textarea)
+            'services' => 'nullable|string|max:5000',
+
             // Operating Hours (JSON)
             'operating_hours' => 'nullable|json',
         ];

@@ -24,18 +24,28 @@ class SettingsController extends Controller
 
     public function store(Request $request)
     {
-        $validated = $request->validate([
-            'settings' => 'required|array',
-            'settings.*' => 'string|max:5000',
+        $request->validate([
+            'settings'   => 'array',
+            'settings.*' => 'nullable|string|max:5000',
         ]);
 
-        foreach ($validated['settings'] as $key => $value) {
+        $submitted = $request->input('settings', []);
+
+        // All boolean keys — merge in '0' for any that were not submitted (unchecked)
+        $booleanKeys = ['enable_ads', 'enable_subscription', 'enable_reviews'];
+        foreach ($booleanKeys as $bk) {
+            if (!array_key_exists($bk, $submitted)) {
+                $submitted[$bk] = '0';
+            }
+        }
+
+        foreach ($submitted as $key => $value) {
             SiteSetting::updateOrCreate(
                 ['key' => $key],
-                ['value' => $value]
+                ['value' => $value ?? '']
             );
         }
 
-        return back()->with('success', 'Settings updated successfully');
+        return back()->with('success', 'Settings saved successfully.');
     }
 }

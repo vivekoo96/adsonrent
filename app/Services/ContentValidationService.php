@@ -1,4 +1,3 @@
-
 <?php
 
 namespace App\Services;
@@ -146,13 +145,13 @@ class ContentValidationService
     {
         $text = strtolower($text);
         $words = preg_split('/\s+/', $text, -1, PREG_SPLIT_NO_EMPTY);
-        
+
         // Filter out common words
         $stopWords = ['the', 'a', 'an', 'and', 'or', 'but', 'in', 'on', 'at', 'to', 'for', 'of', 'with', 'by', 'is', 'are', 'was', 'were', 'be', 'been', 'being', 'have', 'has', 'had', 'do', 'does', 'did', 'will', 'would', 'could', 'should', 'may', 'might', 'must', 'shall', 'can', 'this', 'that', 'these', 'those', 'i', 'you', 'he', 'she', 'it', 'we', 'they', 'what', 'which', 'who', 'when', 'where', 'why', 'how', 'all', 'each', 'every', 'both', 'few', 'more', 'most', 'other', 'some', 'such', 'no', 'not', 'only', 'own', 'same', 'so', 'than', 'too', 'very', 'just', 'also', 'now', 'here', 'there', 'then', 'if', 'as', 'from', 'up', 'down', 'out', 'over', 'under', 'again', 'further', 'once'];
-        
+
         $filteredWords = array_diff($words, $stopWords);
         $wordCounts = array_count_values($filteredWords);
-        
+
         if (empty($wordCounts)) {
             return ['is_stuffing' => false, 'word' => null, 'count' => 0];
         }
@@ -161,9 +160,8 @@ class ContentValidationService
         $topWord = array_key_first($wordCounts);
         $topCount = $wordCounts[$topWord];
 
-        // If a single word appears more than threshold times or more than 3% of total words
         $percentage = ($topCount / max(count($filteredWords), 1)) * 100;
-        
+
         if ($topCount > $threshold || $percentage > 3) {
             return ['is_stuffing' => true, 'word' => $topWord, 'count' => $topCount];
         }
@@ -200,18 +198,11 @@ class ContentValidationService
      */
     public function sanitize(string $content): string
     {
-        // Strip all HTML tags
         $content = strip_tags($content);
-        
-        // Remove any remaining HTML entities except basic ones
         $content = htmlspecialchars_decode($content, ENT_QUOTES);
-        
-        // Normalize whitespace
         $content = preg_replace('/\s+/', ' ', $content);
-        
-        // Trim
         $content = trim($content);
-        
+
         return $content;
     }
 
@@ -224,7 +215,6 @@ class ContentValidationService
             return null;
         }
 
-        // Ensure protocol
         if (!preg_match('/^https?:\/\//i', $url)) {
             $url = 'https://' . $url;
         }
